@@ -1,4 +1,4 @@
-* [WebMarkupMin: Core](/Taritsyn/WebMarkupMin/wiki/WebMarkupMin:-Core)
+* [Core](/Taritsyn/WebMarkupMin/wiki/WebMarkupMin:-Core)
 	* [Markup minifiers](/Taritsyn/WebMarkupMin/wiki/Markup-minifiers)
 		* HTML Minifier
 		* XHTML Minifier
