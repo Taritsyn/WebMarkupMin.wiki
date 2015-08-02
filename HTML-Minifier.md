@@ -117,7 +117,8 @@ Consider an example of a more advanced usage of the HTML Minifier:
 				var jsMinifier = new CrockfordJsMinifier();
 				var logger = new NullLogger();
 
-				var htmlMinifier = new HtmlMinifier(settings, cssMinifier, jsMinifier, logger);
+				var htmlMinifier = new HtmlMinifier(settings, cssMinifier,
+					jsMinifier, logger);
 
 				MarkupMinificationResult result = htmlMinifier.Minify(htmlInput,
 					fileContext: string.Empty, encoding: Encoding.Default,
