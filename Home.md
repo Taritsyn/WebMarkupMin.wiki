@@ -1,2 +1,2 @@
 ![WebMarkupMin logo](https://raw.githubusercontent.com/Taritsyn/WebMarkupMin/master/logo.png)
-* Core
+* [WebMarkupMin: Core](/Taritsyn/WebMarkupMin/wiki/WebMarkupMin:-Core)
