@@ -1,2 +1,15 @@
 ![WebMarkupMin logo](https://raw.githubusercontent.com/Taritsyn/WebMarkupMin/master/logo.png)
-* [WebMarkupMin: Core](/Taritsyn/WebMarkupMin/wiki/WebMarkupMin:-Core)
+* [Core](/Taritsyn/WebMarkupMin/wiki/WebMarkupMin:-Core)
+	* [Markup minifiers](/Taritsyn/WebMarkupMin/wiki/Markup-minifiers)
+		* HTML Minifier
+		* XHTML Minifier
+		* XML Minifier 
+	* Built-in CSS minifiers
+		* Mads Kristensen's CSS Minifier
+		* Null CSS Minifier 
+	* Built-in JS minifiers
+		* Douglas Crockford's JS Minifier
+		* Null JS Minifier 
+	* Loggers
+		* Throw Exception Logger
+		* Null Logger 
