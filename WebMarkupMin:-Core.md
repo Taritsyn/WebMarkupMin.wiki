@@ -1,0 +1,1 @@
+List of the most important classes, that contained in the WebMarkupMin.Core: three markup minifiers (`HtmlMinifier`, `XhtmlMinifier` and `XmlMinifier`), two built-in CSS minifiers (`KristensenCssMinifier` and `NullCssMinifier`), two built-in JavaScript minifiers (`CrockfordJsMinifier` and `NullJsMinifier`) and two loggers (`ThrowExceptionLogger` and `NullLogger`).
