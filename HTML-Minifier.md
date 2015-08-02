@@ -157,3 +157,248 @@ When creating an instance of the `HtmlMinifier` class, we pass through the const
 
 The values of parameters in the above code correspond to the default values.
 
+And now let's consider in detail properties of the `HtmlMinificationSettings` class:
+
+<table border="1">
+	<thead>
+		<tr valign="top">
+			<th>Property name</th>
+			<th>Data&nbsp;type</th>
+			<th>Default value</th>
+			<th>Description</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td><code>WhitespaceMinificationMode</code></td>
+			<td>Enumeration</td>
+			<td><code>Medium</code></td>
+			<td>
+				Whitespace minification mode. Can take the following values:
+				<ul>
+					<li><code>None</code>. Keep whitespace.</li>
+					<li><code>Safe</code>. Safe whitespace minification: removes whitespace characters from top and bottom of HTML document; multiple whitespace characters are replaced by a single space; removes all leading and trailing whitespace characters from DOCTYPE declaration; removes all leading and trailing whitespace characters from outer and inner contents of invisible tags (<code>html</code>, <code>head</code>, <code>body</code>, <code>meta</code>, <code>link</code>, <code>script</code>, etc.); removes all leading and trailing whitespace characters from outer contents of non-independent tags (<code>li</code>, <code>dt</code>, <code>dd</code>, <code>rt</code>, <code>rp</code>, <code>option</code>, <code>tr</code>, <code>td</code>, <code>th</code>, etc.).</li>
+					<li><code>Medium</code>. Medium whitespace minification: executes all operations of the safe whitespace minification + removes all leading and trailing whitespace characters from outer and internal contents of block-level tags.</li>
+					<li><code>Aggressive</code>. Aggressive whitespace minification: executes all operations of the medium whitespace minification + removes all leading and trailing whitespace characters from internal contents of inline and inline-block tags.</li>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveHtmlComments</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to remove all HTML comments, except conditional, noindex, KnockoutJS containerless comments and AngularJS comment directives.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveHtmlCommentsFromScriptsAndStyles</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to remove HTML comments from <code>script</code> and <code>style</code> tags.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveCdataSectionsFromScriptsAndStyles</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to remove CDATA sections from <code>script</code> and <code>style</code> tags.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>UseShortDoctype</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to replace existing document type declaration by short declaration - <code>&lt;!DOCTYPE html&gt;</code>.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>UseMetaCharsetTag</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to replace <code>&lt;meta http-equiv="content-type" content="text/html; charset=&hellip;"&gt;</code> tag by <code>&lt;meta charset="&hellip;"&gt;</code> tag
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>EmptyTagRenderMode</code></td>
+			<td>Enumeration</td>
+			<td><code>NoSlash</code></td>
+			<td>
+				Render mode of HTML empty tag. Can take the following values:
+				<ul>
+					<li><code>NoSlash</code>. Without slash (for example, <code>&lt;br&gt;</code>).</li>
+					<li><code>Slash</code>. With slash (for example, <code>&lt;br/&gt;</code>).</li>
+					<li><code>SpaceAndSlash</code>. With space and slash (for example, <code>&lt;br /&gt;</code>).</li>
+				</ul>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveOptionalEndTags</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to remove optional end tags (<code>html</code>, <code>head</code>, <code>body</code>, <code>p</code>, <code>li</code>, <code>dt</code>, <code>dd</code>, <code>rt</code>, <code>rp</code>, <code>optgroup</code>, <code>option</code>, <code>colgroup</code>, <code>thead</code>, <code>tfoot</code>, <code>tbody</code>, <code>tr</code>, <code>th</code> and <code>td</code>).
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveTagsWithoutContent</code></td>
+			<td>Boolean</td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to remove tags without content, except for <code>textarea</code>, <code>tr</code>, <code>th</code> and <code>td</code> tags, and tags with <code>class</code>, <code>id</code>, <code>name</code>, <code>role</code>, <code>src</code> and <code>data-*</code> attributes.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>CollapseBooleanAttributes</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to remove values from boolean attributes (for example, <code>checked="checked"</code> is transforms to <code>checked</code>).
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveEmptyAttributes</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to remove attributes, which have empty value (valid attributes are: <code>class</code>, <code>id</code>, <code>name</code>, <code>style</code>, <code>title</code>, <code>lang</code>, <code>dir</code>, event attributes, <code>action</code> attribute of <code>form</code> tag and <code>value</code> attribute of <code>input</code> tag).
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>AttributeQuotesRemovalMode</code></td>
+			<td>Enumeration</td>
+			<td><code>Html5</code></td>
+			<td>
+				HTML attribute quotes removal mode. Can take the following values:
+				<ul>
+					<li><code>KeepQuotes</code>. Keep quotes.</li>
+					<li><code>Html4</code>. Removes a quotes in accordance with standard HTML 4.X.</li>
+					<li><code>Html5</code>. Removes a quotes in accordance with standard HTML5.</li>
+				</ul>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveRedundantAttributes</code></td>
+			<td>Boolean</td>
+			<td><code>false</code></td>
+			<td>
+				<ul>
+					<li><code>&lt;script <span style="background-color: #ff0;">language="javascript"</span> &hellip;&gt;</code></li>
+					<li><code>&lt;script src="&hellip;" <span style="background-color: #ff0;">charset="&hellip;"</span> &hellip;&gt;</code></li>
+					<li><code>&lt;link rel="stylesheet" <span style="background-color: #ff0;">charset="&hellip;"</span> &hellip;&gt;</code></li>
+					<li><code>&lt;form <span style="background-color: #ff0;">method="get"</span> &hellip;&gt;</code></li>
+					<li><code>&lt;input <span style="background-color: #ff0;">type="text"</span> &hellip;&gt;</code></li>
+					<li><code>&lt;a id="&hellip;" <span style="background-color: #ff0;">name="&hellip;"</span> &hellip;&gt;</code></li>
+					<li><code>&lt;area <span style="background-color: #ff0;">shape="rect"</span> &hellip;&gt;</code></li>
+				</ul>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveJsTypeAttributes</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to remove <code>type="text/javascript"</code> attributes from <code>script</code> tags.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveCssTypeAttributes</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to remove <code>type="text/css"</code> attributes from <code>style</code> and <code>link</code> tags.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveHttpProtocolFromAttributes</code></td>
+			<td>Boolean</td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to remove the HTTP protocol portion (<code>http:</code>) from URI-based attributes (tags marked with <code>rel="external"</code> are skipped).
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveHttpsProtocolFromAttributes</code></td>
+			<td>Boolean</td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to remove the HTTPS protocol portion (<code>https:</code>) from URI-based attributes (tags marked with <code>rel="external"</code> are skipped).
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveJsProtocolFromAttributes</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to remove the <code>javascript:</code> pseudo-protocol portion from event attributes.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MinifyEmbeddedCssCode</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to minify CSS code in <code>style</code> tags.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MinifyInlineCssCode</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to minify CSS code in <code>style</code> attributes.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MinifyEmbeddedJsCode</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to minify JS code in <code>script</code> tags.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MinifyInlineJsCode</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to minify JS code in event attributes and hyperlinks with <code>javascript:</code> pseudo-protocol.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>ProcessableScriptTypeList</code></td>
+			<td>String</td>
+			<td>empty string</td>
+			<td>
+				Comma-separated list of types of <code>script</code> tags, that are processed by minifier (e.g. <code>"text/html, text/ng-template"</code>). Currently only supported the KnockoutJS, Kendo UI MVVM and AngularJS views.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MinifyKnockoutBindingExpressions</code></td>
+			<td>Boolean</td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to minify the KnockoutJS binding expressions in <code>data-bind</code> attributes and containerless comments.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MinifyAngularBindingExpressions</code></td>
+			<td>Boolean</td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to minify the AngularJS binding expressions in Mustache-style tags (<code>{{}}</code>) and directives.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>CustomAngularDirectiveList</code></td>
+			<td>String</td>
+			<td>empty string</td>
+			<td>
+				Comma-separated list of names of custom AngularJS directives (e.g. <code>"myDir, btfCarousel"</code>), that contain expressions. If value of the <code>MinifyAngularBindingExpressions</code> property equal to <code>true</code>, then the expressions in custom directives will be minified.
+			</td>
+		</tr>
+	</tbody>
+</table>
