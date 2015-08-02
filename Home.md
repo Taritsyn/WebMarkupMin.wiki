@@ -1,7 +1,7 @@
 ![WebMarkupMin logo](https://raw.githubusercontent.com/Taritsyn/WebMarkupMin/master/logo.png)
 * [Core](/Taritsyn/WebMarkupMin/wiki/WebMarkupMin:-Core)
 	* [Markup minifiers](/Taritsyn/WebMarkupMin/wiki/Markup-minifiers)
-		* HTML Minifier
+		* [HTML Minifier](/Taritsyn/WebMarkupMin/wiki/HTML-Minifier)
 		* XHTML Minifier
 		* XML Minifier 
 	* Built-in CSS minifiers
