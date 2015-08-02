@@ -159,7 +159,7 @@ The values of parameters in the above code correspond to the default values.
 
 And now let's consider in detail properties of the `HtmlMinificationSettings` class:
 
-<table border="1">
+<table border="1" style="font-size: 0.7em">
 	<thead>
 		<tr valign="top">
 			<th>Property name</th>
@@ -191,7 +191,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 			</td>
 		</tr>
 		<tr valign="top">
-			<td><code>RemoveHtmlCommentsFromScriptsAndStyles</code></td>
+			<td><code>RemoveHtmlComments&shy;FromScriptsAndStyles</code></td>
 			<td>Boolean</td>
 			<td><code>true</code></td>
 			<td>
@@ -199,7 +199,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 			</td>
 		</tr>
 		<tr valign="top">
-			<td><code>RemoveCdataSectionsFromScriptsAndStyles</code></td>
+			<td><code>RemoveCdataSections&shy;FromScriptsAndStyles</code></td>
 			<td>Boolean</td>
 			<td><code>true</code></td>
 			<td>
@@ -313,7 +313,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 			</td>
 		</tr>
 		<tr valign="top">
-			<td><code>RemoveHttpProtocolFromAttributes</code></td>
+			<td><code>RemoveHttpProtocol&shy;FromAttributes</code></td>
 			<td>Boolean</td>
 			<td><code>false</code></td>
 			<td>
@@ -321,7 +321,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 			</td>
 		</tr>
 		<tr valign="top">
-			<td><code>RemoveHttpsProtocolFromAttributes</code></td>
+			<td><code>RemoveHttpsProtocol&shy;FromAttributes</code></td>
 			<td>Boolean</td>
 			<td><code>false</code></td>
 			<td>
@@ -329,7 +329,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 			</td>
 		</tr>
 		<tr valign="top">
-			<td><code>RemoveJsProtocolFromAttributes</code></td>
+			<td><code>RemoveJsProtocol&shy;FromAttributes</code></td>
 			<td>Boolean</td>
 			<td><code>true</code></td>
 			<td>
@@ -377,7 +377,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 			</td>
 		</tr>
 		<tr valign="top">
-			<td><code>MinifyKnockoutBindingExpressions</code></td>
+			<td><code>MinifyKnockout&shy;BindingExpressions</code></td>
 			<td>Boolean</td>
 			<td><code>false</code></td>
 			<td>
@@ -385,7 +385,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 			</td>
 		</tr>
 		<tr valign="top">
-			<td><code>MinifyAngularBindingExpressions</code></td>
+			<td><code>MinifyAngular&shy;BindingExpressions</code></td>
 			<td>Boolean</td>
 			<td><code>false</code></td>
 			<td>
