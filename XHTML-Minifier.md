@@ -1,0 +1,193 @@
+XHTML Minifier produces minification of HTML and XHTML code. As a result of minification on the output we get code, that follows the rules of XHTML.
+
+Work with the XHTML Minifier is very similar to working with the HTML Minifier, only difference is that instead of the `HtmlMinifier` and `HtmlMinificationSettings` classes need to use the `XhtmlMinifier` and `XhtmlMinificationSettings`.
+
+Let's consider in detail properties of the `XhtmlMinificationSettings` class:
+
+<table border="1">
+	<thead>
+		<tr valign="top">
+			<th>Property name</th>
+			<th>Data type</th>
+			<th>Default value</th>
+			<th>Description</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td><code>WhitespaceMinificationMode</code></td>
+			<td>Enumeration</td>
+			<td><code>Medium</code></td>
+			<td>
+				Whitespace minification mode. Can take the following values:
+				<ul>
+					<li><code>None</code>. Keep whitespace.</li>
+					<li><code>Safe</code>. Safe whitespace minification: removes whitespace characters from top and bottom of HTML document; multiple whitespace characters are replaced by a single space; removes all leading and trailing whitespace characters from DOCTYPE declaration; removes all leading and trailing whitespace characters from outer and inner contents of invisible tags (<code>html</code>, <code>head</code>, <code>body</code>, <code>meta</code>, <code>link</code>, <code>script</code>, etc.); removes all leading and trailing whitespace characters from outer contents of non-independent tags (<code>li</code>, <code>dt</code>, <code>dd</code>, <code>rt</code>, <code>rp</code>, <code>option</code>, <code>tr</code>, <code>td</code>, <code>th</code>, etc.).</li>
+					<li><code>Medium</code>. Medium whitespace minification: executes all operations of the safe whitespace minification + removes all leading and trailing whitespace characters from outer and internal contents of block-level tags.</li>
+					<li><code>Aggressive</code>. Aggressive whitespace minification: executes all operations of the medium whitespace minification + removes all leading and trailing whitespace characters from internal contents of inline and inline-block tags.</li>
+				</ul>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveHtmlComments</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to remove all HTML comments, except conditional, noindex, KnockoutJS containerless comments and AngularJS comment directives.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveHtmlComments&shy;FromScriptsAndStyles</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to remove HTML comments from <code>script</code> and <code>style</code> tags.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>UseShortDoctype</code></td>
+			<td>Boolean</td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to replace existing document type declaration by short declaration - <code>&lt;!DOCTYPE html&gt;</code>.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>UseMetaCharsetTag</code></td>
+			<td>Boolean</td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to replace <code>&lt;meta http-equiv="content-type" content="text/html; charset=&hellip;" /&gt;</code> tag by <code>&lt;meta charset="&hellip;" /&gt;</code> tag
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RenderEmptyTagsWithSpace</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to allow the inserting space before slash in empty tags (for example, <code>true</code> - <code>&lt;br /&gt;</code>; <code>false</code> - <code>&lt;br/&gt;</code>).
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveTagsWithoutContent</code></td>
+			<td>Boolean</td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to remove tags without content, except for <code>textarea</code>, <code>tr</code>, <code>th</code> and <code>td</code> tags, and tags with <code>class</code>, <code>id</code>, <code>name</code>, <code>role</code>, <code>src</code> and <code>data-*</code> attributes.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveEmptyAttributes</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to remove attributes, which have empty value (valid attributes are: <code>class</code>, <code>id</code>, <code>name</code>, <code>style</code>, <code>title</code>, <code>lang</code>, <code>dir</code>, event attributes, <code>action</code> attribute of <code>form</code> tag and <code>value</code> attribute of <code>input</code> tag).
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveRedundantAttributes</code></td>
+			<td>Boolean</td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to remove redundant attributes:
+				<ul>
+					<li><code>&lt;script <strong>language="javascript"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;script src="&hellip;" <strong>charset="&hellip;"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;link rel="stylesheet" <strong>charset="&hellip;"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;form <strong>method="get"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;input <strong>type="text"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;a id="&hellip;" <strong>name="&hellip;"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;area <strong>shape="rect"</strong> &hellip;&gt;</code></li>
+				</ul>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveHttpProtocol&shy;FromAttributes</code></td>
+			<td>Boolean</td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to remove the HTTP protocol portion (<code>http:</code>) from URI-based attributes (tags marked with <code>rel="external"</code> are skipped).
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveHttpsProtocol&shy;FromAttributes</code></td>
+			<td>Boolean</td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to remove the HTTPS protocol portion (<code>https:</code>) from URI-based attributes (tags marked with <code>rel="external"</code> are skipped).
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveJsProtocol&shy;FromAttributes</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to remove the <code>javascript:</code> pseudo-protocol portion from event attributes.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MinifyEmbeddedCssCode</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to minify CSS code in <code>style</code> tags.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MinifyInlineCssCode</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to minify CSS code in <code>style</code> attributes.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MinifyEmbeddedJsCode</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to minify JS code in <code>script</code> tags.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MinifyInlineJsCode</code></td>
+			<td>Boolean</td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to minify JS code in event attributes and hyperlinks with <code>javascript:</code> pseudo-protocol.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>ProcessableScriptTypeList</code></td>
+			<td>String</td>
+			<td>empty string</td>
+			<td>
+				Comma-separated list of types of <code>script</code> tags, that are processed by minifier (e.g. <code>"text/html, text/ng-template"</code>). Currently only supported the KnockoutJS, Kendo UI MVVM and AngularJS views.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MinifyKnockout&shy;BindingExpressions</code></td>
+			<td>Boolean</td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to minify the KnockoutJS binding expressions in <code>data-bind</code> attributes and containerless comments.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MinifyAngular&shy;BindingExpressions</code></td>
+			<td>Boolean</td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to minify the AngularJS binding expressions in Mustache-style tags (<code>{{}}</code>) and directives.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>CustomAngularDirectiveList</code></td>
+			<td>String</td>
+			<td>empty string</td>
+			<td>
+				Comma-separated list of names of custom AngularJS directives (e.g. <code>"myDir, btfCarousel"</code>), that contain expressions. If value of the <code>MinifyAngularBindingExpressions</code> property equal to <code>true</code>, then the expressions in custom directives will be minified.
+			</td>
+		</tr>
+	</tbody>
+</table>
