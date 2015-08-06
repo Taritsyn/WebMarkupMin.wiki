@@ -286,13 +286,13 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 			<td><code>false</code></td>
 			<td>
 				<ul>
-					<li><code>&lt;script <span style="background-color: #ff0;">language="javascript"</span> &hellip;&gt;</code></li>
-					<li><code>&lt;script src="&hellip;" <span style="background-color: #ff0;">charset="&hellip;"</span> &hellip;&gt;</code></li>
-					<li><code>&lt;link rel="stylesheet" <span style="background-color: #ff0;">charset="&hellip;"</span> &hellip;&gt;</code></li>
-					<li><code>&lt;form <span style="background-color: #ff0;">method="get"</span> &hellip;&gt;</code></li>
-					<li><code>&lt;input <span style="background-color: #ff0;">type="text"</span> &hellip;&gt;</code></li>
-					<li><code>&lt;a id="&hellip;" <span style="background-color: #ff0;">name="&hellip;"</span> &hellip;&gt;</code></li>
-					<li><code>&lt;area <span style="background-color: #ff0;">shape="rect"</span> &hellip;&gt;</code></li>
+					<li><code>&lt;script <strong>language="javascript"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;script src="&hellip;" <strong>charset="&hellip;"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;link rel="stylesheet" <strong>charset="&hellip;"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;form <strong>method="get"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;input <strong>type="text"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;a id="&hellip;" <strong>name="&hellip;"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;area <strong>shape="rect"</strong> &hellip;&gt;</code></li>
 				</ul>
 			</td>
 		</tr>
