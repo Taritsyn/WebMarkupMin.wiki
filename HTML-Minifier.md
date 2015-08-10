@@ -124,7 +124,8 @@ namespace WebMarkupMin.Sample.ConsoleApplication
 				jsMinifier, logger);
 
 			MarkupMinificationResult result = htmlMinifier.Minify(htmlInput,
-				fileContext: string.Empty, encoding: Encoding.Default,
+				fileContext: string.Empty,
+				encoding: Encoding.GetEncoding(0),
 				generateStatistics: false);
 			if (result.Errors.Count == 0)
 			{
