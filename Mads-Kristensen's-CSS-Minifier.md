@@ -1,0 +1,1 @@
+`KristensenCssMinifier` class implements a simple CSS minifier based on the Mads Kristensen's [Efficient stylesheet minifier](http://madskristensen.net/post/Efficient-stylesheet-minification-in-C).
