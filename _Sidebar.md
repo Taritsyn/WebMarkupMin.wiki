@@ -4,11 +4,5 @@
 		* [XHTML Minifier](/Taritsyn/WebMarkupMin/wiki/XHTML-Minifier)
 		* [XML Minifier](/Taritsyn/WebMarkupMin/wiki/XML-Minifier)
 	* [Built-in CSS minifiers](/Taritsyn/WebMarkupMin/wiki/Built-in-CSS-minifiers)
-		* Mads Kristensen's CSS Minifier
-		* Null CSS Minifier
-	* Built-in JS minifiers
-		* Douglas Crockford's JS Minifier
-		* Null JS Minifier
-	* Loggers
-		* Throw Exception Logger
-		* Null Logger
+	* [Built-in JS minifiers](/Taritsyn/WebMarkupMin/wiki/Built-in-JS-minifiers)
+	* [Loggers](/Taritsyn/WebMarkupMin/wiki/Loggers)
