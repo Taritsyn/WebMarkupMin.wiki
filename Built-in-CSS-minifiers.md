@@ -1,0 +1,1 @@
+CSS minifiers are used in HTML and XHTML minifiers for minification of embedded and inline CSS code. Be a CSS minifier can any class, that implements the <code>ICssMinifier</code> interface.
