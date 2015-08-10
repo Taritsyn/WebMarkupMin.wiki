@@ -1,0 +1,1 @@
+If in your HTML/XHTML code is missing embedded or inline CSS code, you can use instead of the real CSS minifier the stub in the form of `NullCssMinifier` class. This will allow you to save memory.
