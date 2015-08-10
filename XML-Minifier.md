@@ -124,7 +124,8 @@ namespace WebMarkupMin.Sample.ConsoleApplication
 			var xmlMinifier = new XmlMinifier(settings, logger);
 
 			MarkupMinificationResult result = xmlMinifier.Minify(xmlInput,
-				 fileContext: string.Empty, encoding: Encoding.Default,
+				 fileContext: string.Empty,
+				 encoding: Encoding.GetEncoding(0),
 				 generateStatistics: false);
 			if (result.Errors.Count == 0)
 			{
