@@ -1,0 +1,1 @@
+WebMarkupMin.Yui contains 2 minifier-adapters: `YuiCssMinifier` (for minification of CSS code) and `YuiJsMinifier` (for minification of JS code). These adapters perform minification using the [YUI Compressor for .NET](http://github.com/PureKrome/YUICompressor.NET).
