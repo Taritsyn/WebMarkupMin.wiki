@@ -6,3 +6,6 @@
 	* [Built-in CSS minifiers](/Taritsyn/WebMarkupMin/wiki/Built-in-CSS-minifiers)
 	* [Built-in JS minifiers](/Taritsyn/WebMarkupMin/wiki/Built-in-JS-minifiers)
 	* [Loggers](/Taritsyn/WebMarkupMin/wiki/Loggers)
+* External JS and CSS minifiers
+	* [MS Ajax](/Taritsyn/WebMarkupMin/wiki/Web-Markup-Minifier:-MS-Ajax)
+	* [YUI](/Taritsyn/WebMarkupMin/wiki/Web-Markup-Minifier:-YUI)
