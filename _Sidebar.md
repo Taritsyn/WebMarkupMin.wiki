@@ -2,7 +2,7 @@
 	* Markup minifiers
 		* [HTML Minifier](/Taritsyn/WebMarkupMin/wiki/HTML-Minifier)
 		* [XHTML Minifier](/Taritsyn/WebMarkupMin/wiki/XHTML-Minifier)
-		* XML Minifier
+		* [XML Minifier](/Taritsyn/WebMarkupMin/wiki/XML-Minifier)
 	* Built-in CSS minifiers
 		* Mads Kristensen's CSS Minifier
 		* Null CSS Minifier
