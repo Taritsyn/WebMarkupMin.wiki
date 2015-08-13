@@ -8,4 +8,5 @@
 	* [Loggers](/Taritsyn/WebMarkupMin/wiki/Loggers)
 * External JS and CSS minifiers
 	* [MS Ajax](/Taritsyn/WebMarkupMin/wiki/Web-Markup-Minifier:-MS-Ajax)
-	* [YUI](/Taritsyn/WebMarkupMin/wiki/Web-Markup-Minifier:-YUI)
+	* [YUI](/Taritsyn/WebMarkupMin/wiki/Web-Markup-Minifier:-YUI)	
+* [ASP.NET Extensions](/Taritsyn/WebMarkupMin/wiki/ASP.NET-Extensions)
