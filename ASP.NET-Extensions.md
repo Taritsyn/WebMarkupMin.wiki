@@ -1,6 +1,69 @@
-Prior to WebMarkupMin version 2.0, configuration of ASP.NET extensions were made by using the `Web.config` file. Now during configuration instead of the declarative approach (using the configuration file) is used in the imperative approach (using the program code).
+Prior to WebMarkupMin version 2.0, configuring of ASP.NET extensions were made by using the `Web.config` file. Now during configuration instead of the declarative approach (using the configuration file) is used in the imperative approach (using the program code).
 
 The rejection of the declarative approach was due to the following reasons:
 
 1. Microsoft for several years, uses an imperative approach for configuration of individual parts of ASP.NET (for example, Web API or [Web Optimization Framework](http://aspnetoptimization.codeplex.com/)).
 2. ASP.NET 5 no longer supports the `Web.config` files.
+
+Extensions for ASP.NET 4.X and ASP.NET 5 use different configuration models. In ASP.NET 4.X configuring of extensions are made through special classes: <code title="WebMarkupMin.AspNet4.Common.WebMarkupMinConfiguration">WebMarkupMinConfiguration</code>, <code title="WebMarkupMin.AspNet4.Common.HtmlMinificationManager">HtmlMinificationManager</code>, <code title="WebMarkupMin.AspNet4.Common.XhtmlMinificationManager">XhtmlMinificationManager</code> and <code title="WebMarkupMin.AspNet4.Common.XmlMinificationManager">XmlMinificationManager</code>. In ASP.NET 5 configuration of extension is based on the [Options](http://github.com/aspnet/Options "Microsoft.Framework.OptionsModel") framework and using the following classes: <code title="WebMarkupMin.AspNet5.WebMarkupMinOptions">WebMarkupMinOptions</code>, <code title="WebMarkupMin.AspNet5.HtmlMinificationOptions">HtmlMinificationOptions</code>, <code title="WebMarkupMin.AspNet5.XhtmlMinificationOptions">XhtmlMinificationOptions</code> and <code title="WebMarkupMin.AspNet5.XmlMinificationOptions">XmlMinificationOptions</code>. However, these configuration models have a lot in common.
+
+## WebMarkupMin сommon configuration
+
+<code title="WebMarkupMin.AspNet4.Common.WebMarkupMinConfiguration">WebMarkupMinConfiguration</code> and <code title="WebMarkupMin.AspNet5.WebMarkupMinOptions">WebMarkupMinOptions</code> classes inherit <code title="WebMarkupMin.AspNet.Common.WebMarkupMinConfigurationBase">WebMarkupMinConfigurationBase</code> class, which has the following properties:
+
+<table border="1">
+	<thead>
+		<tr valign="top">
+			<th>Property name</th>
+			<th>Data type</th>
+			<th>Default value</th>
+			<th>Description</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td><code>DisableMinification</code></td>
+			<td><span title="System.Boolean">Boolean</span></td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to disable markup minification.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>DisableCompression</code></td>
+			<td><span title="System.Boolean">Boolean</span></td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to disable HTTP compression of content.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>MaxResponseSize</code></td>
+			<td><span title="System.Int32">Int32</span></td>
+			<td><code>-1</code></td>
+			<td>
+				Maximum size of the response (in bytes), in excess of which disables the minification of markup. If this property is set equal to <code>-1</code>, then checking of the response size is not performed.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>DisablePoweredByHttpHeaders</code></td>
+			<td><span title="System.Boolean">Boolean</span></td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to disable the <code>*-Minification-Powered-By</code> HTTP headers  (e.g. <code>X-HTML-Minification-Powered-By: WebMarkupMin</code>)
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+## Markup minification managers and options
+
+All classes of markup minification managers and options have `IncludedPages` and `ExcludedPages` properties, that allow to include/exclude site pages from processing by corresponding markup minifier. These properties are of type <code title="System.Collections.Generic.IList&lt;WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher&gt;">IList&lt;IUrlMatcher&gt;</code>, and by default contains the empty lists, i.e. by default filtering is disabled.
+
+There are 3 built-in implementations of <code title="WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher">IUrlMatcher</code> interface:
+
+ 1. <code title="WebMarkupMin.AspNet.Common.UrlMatchers.ExactUrlMatcher">ExactUrlMatcher</code>. As a pattern used the URL (e.g., `new ExactUrlMatcher("/contact")`).
+ 2. <code title="WebMarkupMin.AspNet.Common.UrlMatchers.RegexUrlMatcher">RegexUrlMatcher</code>. As a pattern used a ECMAScript standard compliant regular expression (e.g., `new RegexUrlMatcher(@"^/minifiers/x(?:ht)?ml-minifier$")`).
+ 3. <code title="WebMarkupMin.AspNet.Common.UrlMatchers.WildcardUrlMatcher">WildcardUrlMatcher</code>. Used a pattern, that supports Wildcard syntax (e.g., `new WildcardUrlMatcher("/minifiers/x*ml-minifier")`). This syntax supports 2 special characters: `*` (match any number of any characters) and `?` (match exactly one character).
+
+By default all of the above implementations of <code title="WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher">IUrlMatcher</code> interface during matching is not case-sensitive. To change this behavior you need to pass to constructor of class as the second parameter value equals to `true` (e.g., `new ExactUrlMatcher("/Contact", true)`).
