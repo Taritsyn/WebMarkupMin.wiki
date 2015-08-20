@@ -23,7 +23,7 @@ Extensions for ASP.NET 4.X and ASP.NET 5 use different configuration models. In 
 	<tbody>
 		<tr valign="top">
 			<td><code>DisableMinification</code></td>
-			<td><span title="System.Boolean">Boolean</span></td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>
 				Flag for whether to disable markup minification.
@@ -31,7 +31,7 @@ Extensions for ASP.NET 4.X and ASP.NET 5 use different configuration models. In 
 		</tr>
 		<tr valign="top">
 			<td><code>DisableCompression</code></td>
-			<td><span title="System.Boolean">Boolean</span></td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>
 				Flag for whether to disable HTTP compression of content.
@@ -39,7 +39,7 @@ Extensions for ASP.NET 4.X and ASP.NET 5 use different configuration models. In 
 		</tr>
 		<tr valign="top">
 			<td><code>MaxResponseSize</code></td>
-			<td><span title="System.Int32">Int32</span></td>
+			<td><code title="System.Int32">Int32</code></td>
 			<td><code>-1</code></td>
 			<td>
 				Maximum size of the response (in bytes), in excess of which disables the minification of markup. If this property is set equal to <code>-1</code>, then checking of the response size is not performed.
@@ -47,7 +47,7 @@ Extensions for ASP.NET 4.X and ASP.NET 5 use different configuration models. In 
 		</tr>
 		<tr valign="top">
 			<td><code>DisablePoweredByHttpHeaders</code></td>
-			<td><span title="System.Boolean">Boolean</span></td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>
 				Flag for whether to disable the <code>*-Minification-Powered-By</code> HTTP headers  (e.g. <code>X-HTML-Minification-Powered-By: WebMarkupMin</code>)
@@ -67,3 +67,76 @@ There are 3 built-in implementations of <code title="WebMarkupMin.AspNet.Common.
  3. <code title="WebMarkupMin.AspNet.Common.UrlMatchers.WildcardUrlMatcher">WildcardUrlMatcher</code>. Used a pattern, that supports Wildcard syntax (e.g., `new WildcardUrlMatcher("/minifiers/x*ml-minifier")`). This syntax supports 2 special characters: `*` (match any number of any characters) and `?` (match exactly one character).
 
 By default all of the above implementations of <code title="WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher">IUrlMatcher</code> interface during matching is not case-sensitive. To change this behavior you need to pass to constructor of class as the second parameter value equals to `true` (e.g., `new ExactUrlMatcher("/Contact", true)`).
+
+### HTML minification manager and options
+
+<code title="WebMarkupMin.AspNet4.Common.HtmlMinificationManager">HtmlMinificationManager</code> and <code title="WebMarkupMin.AspNet5.HtmlMinificationOptions">HtmlMinificationOptions</code> classes have the following common properties:
+
+<table border="1">
+	<thead>
+		<tr valign="top">
+			<th>Property name</th>
+			<th>Data type</th>
+			<th>Default value</th>
+			<th>Description</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td><code>MinificationSettings</code></td>
+			<td><code title="WebMarkupMin.Core.HtmlMinificationSettings">HtmlMinificationSettings</code></td>
+			<td>Instance of <code title="WebMarkupMin.Core.HtmlMinificationSettings">HtmlMinificationSettings</code> class</td>
+			<td>
+				HTML minification settings.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>SupportedMediaTypes</code></td>
+			<td><code title="System.Collections.Generic.ISet&lt;string&gt;">ISet&lt;string&gt;</code></td>
+			<td><code>text/html</code></td>
+			<td>
+				List of supported media types.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>IncludedPages</code></td>
+			<td><code title="System.Collections.Generic.IList&lt;WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher&gt;">IList&lt;IUrlMatcher&gt;</code></td>
+			<td>Empty list</td>
+			<td>
+				List of URL matchers, which is used to include pages to processing by markup minifier.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>ExcludedPages</code></td>
+			<td><code title="System.Collections.Generic.IList&lt;WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher&gt;">IList&lt;IUrlMatcher&gt;</code></td>
+			<td>Empty list</td>
+			<td>
+				List of URL matchers, which is used to exclude pages from processing by markup minifier.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>PoweredByHttpHeader</code></td>
+			<td><code title="System.Collections.Generic.KeyValuePair&lt;string, string&gt;">KeyValuePair&lt;string, string&gt;</code></td>
+			<td>Key: <code>X-HTML-Minification-Powered-By</code>, Value: <code>WebMarkupMin</code></td>
+			<td>
+				<code>*-Minification-Powered-By</code> HTTP-header.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>CssMinifierFactory</code></td>
+			<td><code title="WebMarkupMin.Core.ICssMinifierFactory">ICssMinifierFactory</code></td>
+			<td>Instance of <code title="WebMarkupMin.Core.KristensenCssMinifierFactory">KristensenCssMinifierFactory</code> class</td>
+			<td>
+				CSS minifier factory.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>JsMinifierFactory</code></td>
+			<td><code title="WebMarkupMin.Core.IJsMinifierFactory">IJsMinifierFactory</code></td>
+			<td>Instance of <code title="WebMarkupMin.Core.CrockfordJsMinifierFactory">CrockfordJsMinifierFactory</code> class</td>
+			<td>
+				JS minifier factory.
+			</td>
+		</tr>
+	</tbody>
+</table>
