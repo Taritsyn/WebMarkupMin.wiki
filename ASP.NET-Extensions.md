@@ -103,7 +103,7 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 			<td><code title="System.Collections.Generic.IList&lt;WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher&gt;">IList&lt;IUrlMatcher&gt;</code></td>
 			<td>Empty list</td>
 			<td>
-				List of URL matchers, which is used to include pages to processing by markup minifier.
+				List of URL matchers, which is used to include pages to processing by HTML minifier.
 			</td>
 		</tr>
 		<tr valign="top">
@@ -111,15 +111,73 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 			<td><code title="System.Collections.Generic.IList&lt;WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher&gt;">IList&lt;IUrlMatcher&gt;</code></td>
 			<td>Empty list</td>
 			<td>
-				List of URL matchers, which is used to exclude pages from processing by markup minifier.
+				List of URL matchers, which is used to exclude pages from processing by HTML minifier.
+			</td>
+		</tr>
+
+		<tr valign="top">
+			<td><code>CssMinifierFactory</code></td>
+			<td><code title="WebMarkupMin.Core.ICssMinifierFactory">ICssMinifierFactory</code></td>
+			<td>Instance of <code title="WebMarkupMin.Core.KristensenCssMinifierFactory">KristensenCssMinifierFactory</code> class</td>
+			<td>
+				CSS minifier factory.
 			</td>
 		</tr>
 		<tr valign="top">
-			<td><code>PoweredByHttpHeader</code></td>
-			<td><code title="System.Collections.Generic.KeyValuePair&lt;string, string&gt;">KeyValuePair&lt;string, string&gt;</code></td>
-			<td>Key: <code>X-HTML-Minification-Powered-By</code>, Value: <code>WebMarkupMin</code></td>
+			<td><code>JsMinifierFactory</code></td>
+			<td><code title="WebMarkupMin.Core.IJsMinifierFactory">IJsMinifierFactory</code></td>
+			<td>Instance of <code title="WebMarkupMin.Core.CrockfordJsMinifierFactory">CrockfordJsMinifierFactory</code> class</td>
 			<td>
-				<code>*-Minification-Powered-By</code> HTTP-header.
+				JS minifier factory.
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+### XHTML minification manager and options
+
+<code title="WebMarkupMin.AspNet4.Common.XhtmlMinificationManager">XhtmlMinificationManager</code> and <code title="WebMarkupMin.AspNet5.XhtmlMinificationOptions">XhtmlMinificationOptions</code> classes have the following common properties:
+
+<table border="1">
+	<thead>
+		<tr valign="top">
+			<th>Property name</th>
+			<th>Data type</th>
+			<th>Default value</th>
+			<th>Description</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td><code>MinificationSettings</code></td>
+			<td><code title="WebMarkupMin.Core.XhtmlMinificationSettings">XhtmlMinificationSettings</code></td>
+			<td>Instance of <code title="WebMarkupMin.Core.XhtmlMinificationSettings">XhtmlMinificationSettings</code> class</td>
+			<td>
+				XHTML minification settings.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>SupportedMediaTypes</code></td>
+			<td><code title="System.Collections.Generic.ISet&lt;string&gt;">ISet&lt;string&gt;</code></td>
+			<td><code>text/html</code>, <code>application/xhtml+xml</code></td>
+			<td>
+				List of supported media types.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>IncludedPages</code></td>
+			<td><code title="System.Collections.Generic.IList&lt;WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher&gt;">IList&lt;IUrlMatcher&gt;</code></td>
+			<td>Empty list</td>
+			<td>
+				List of URL matchers, which is used to include pages to processing by XHTML minifier.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>ExcludedPages</code></td>
+			<td><code title="System.Collections.Generic.IList&lt;WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher&gt;">IList&lt;IUrlMatcher&gt;</code></td>
+			<td>Empty list</td>
+			<td>
+				List of URL matchers, which is used to exclude pages from processing by XHTML minifier.
 			</td>
 		</tr>
 		<tr valign="top">
@@ -136,6 +194,57 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 			<td>Instance of <code title="WebMarkupMin.Core.CrockfordJsMinifierFactory">CrockfordJsMinifierFactory</code> class</td>
 			<td>
 				JS minifier factory.
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+### XML minification manager and options
+
+<code title="WebMarkupMin.AspNet4.Common.XmlMinificationManager">XmlMinificationManager</code> and <code title="WebMarkupMin.AspNet5.XmlMinificationOptions">XmlMinificationOptions</code> classes have the following common properties:
+
+<table border="1">
+	<thead>
+		<tr valign="top">
+			<th>Property name</th>
+			<th>Data type</th>
+			<th>Default value</th>
+			<th>Description</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td><code>MinificationSettings</code></td>
+			<td><code title="WebMarkupMin.Core.XmlMinificationSettings">XmlMinificationSettings</code></td>
+			<td>Instance of <code title="WebMarkupMin.Core.XmlMinificationSettings">XmlMinificationSettings</code> class</td>
+			<td>
+				XML minification settings.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>SupportedMediaTypes</code></td>
+			<td><code title="System.Collections.Generic.ISet&lt;string&gt;">ISet&lt;string&gt;</code></td>
+			<td>
+				<code>application/xml</code>, <code>text/xml</code>, <code>application/xml-dtd</code>, <code>application/xslt+xml</code>, <code>application/rss+xml</code>, <code>application/atom+xml</code>, <code>application/rdf+xml</code>, <code>application/soap+xml</code>, <code>application/wsdl+xml</code>, <code>image/svg+xml</code>, <code>application/mathml+xml</code>, <code>application/voicexml+xml</code>, <code>application/srgs+xml</code>
+			</td>
+			<td>
+				List of supported media types.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>IncludedPages</code></td>
+			<td><code title="System.Collections.Generic.IList&lt;WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher&gt;">IList&lt;IUrlMatcher&gt;</code></td>
+			<td>Empty list</td>
+			<td>
+				List of URL matchers, which is used to include pages to processing by XML minifier.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>ExcludedPages</code></td>
+			<td><code title="System.Collections.Generic.IList&lt;WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher&gt;">IList&lt;IUrlMatcher&gt;</code></td>
+			<td>Empty list</td>
+			<td>
+				List of URL matchers, which is used to exclude pages from processing by XML minifier.
 			</td>
 		</tr>
 	</tbody>
