@@ -46,7 +46,7 @@ Extensions for ASP.NET 4.X and ASP.NET 5 use different configuration models. In 
 			</td>
 		</tr>
 		<tr valign="top">
-			<td><code>DisablePoweredByHttpHeaders</code></td>
+			<td><code>DisablePoweredBy&shy;HttpHeaders</code></td>
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>
@@ -84,8 +84,8 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 	<tbody>
 		<tr valign="top">
 			<td><code>MinificationSettings</code></td>
-			<td><code title="WebMarkupMin.Core.HtmlMinificationSettings">HtmlMinificationSettings</code></td>
-			<td>Instance of <code title="WebMarkupMin.Core.HtmlMinificationSettings">HtmlMinificationSettings</code> class</td>
+			<td><code title="WebMarkupMin.Core.HtmlMinificationSettings">HtmlMinification&shy;Settings</code></td>
+			<td>Instance of <code title="WebMarkupMin.Core.HtmlMinificationSettings">HtmlMinification&shy;Settings</code> class</td>
 			<td>
 				HTML minification settings.
 			</td>
@@ -118,7 +118,7 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 		<tr valign="top">
 			<td><code>CssMinifierFactory</code></td>
 			<td><code title="WebMarkupMin.Core.ICssMinifierFactory">ICssMinifierFactory</code></td>
-			<td>Instance of <code title="WebMarkupMin.Core.KristensenCssMinifierFactory">KristensenCssMinifierFactory</code> class</td>
+			<td>Instance of <code title="WebMarkupMin.Core.KristensenCssMinifierFactory">KristensenCss&shy;MinifierFactory</code> class</td>
 			<td>
 				CSS minifier factory.
 			</td>
@@ -126,7 +126,7 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 		<tr valign="top">
 			<td><code>JsMinifierFactory</code></td>
 			<td><code title="WebMarkupMin.Core.IJsMinifierFactory">IJsMinifierFactory</code></td>
-			<td>Instance of <code title="WebMarkupMin.Core.CrockfordJsMinifierFactory">CrockfordJsMinifierFactory</code> class</td>
+			<td>Instance of <code title="WebMarkupMin.Core.CrockfordJsMinifierFactory">CrockfordJs&shy;MinifierFactory</code> class</td>
 			<td>
 				JS minifier factory.
 			</td>
@@ -150,8 +150,8 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 	<tbody>
 		<tr valign="top">
 			<td><code>MinificationSettings</code></td>
-			<td><code title="WebMarkupMin.Core.XhtmlMinificationSettings">XhtmlMinificationSettings</code></td>
-			<td>Instance of <code title="WebMarkupMin.Core.XhtmlMinificationSettings">XhtmlMinificationSettings</code> class</td>
+			<td><code title="WebMarkupMin.Core.XhtmlMinificationSettings">XhtmlMinification&shy;Settings</code></td>
+			<td>Instance of <code title="WebMarkupMin.Core.XhtmlMinificationSettings">XhtmlMinification&shy;Settings</code> class</td>
 			<td>
 				XHTML minification settings.
 			</td>
@@ -183,7 +183,7 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 		<tr valign="top">
 			<td><code>CssMinifierFactory</code></td>
 			<td><code title="WebMarkupMin.Core.ICssMinifierFactory">ICssMinifierFactory</code></td>
-			<td>Instance of <code title="WebMarkupMin.Core.KristensenCssMinifierFactory">KristensenCssMinifierFactory</code> class</td>
+			<td>Instance of <code title="WebMarkupMin.Core.KristensenCssMinifierFactory">KristensenCss&shy;MinifierFactory</code> class</td>
 			<td>
 				CSS minifier factory.
 			</td>
@@ -191,7 +191,7 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 		<tr valign="top">
 			<td><code>JsMinifierFactory</code></td>
 			<td><code title="WebMarkupMin.Core.IJsMinifierFactory">IJsMinifierFactory</code></td>
-			<td>Instance of <code title="WebMarkupMin.Core.CrockfordJsMinifierFactory">CrockfordJsMinifierFactory</code> class</td>
+			<td>Instance of <code title="WebMarkupMin.Core.CrockfordJsMinifierFactory">CrockfordJs&shy;MinifierFactory</code> class</td>
 			<td>
 				JS minifier factory.
 			</td>
@@ -215,8 +215,8 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 	<tbody>
 		<tr valign="top">
 			<td><code>MinificationSettings</code></td>
-			<td><code title="WebMarkupMin.Core.XmlMinificationSettings">XmlMinificationSettings</code></td>
-			<td>Instance of <code title="WebMarkupMin.Core.XmlMinificationSettings">XmlMinificationSettings</code> class</td>
+			<td><code title="WebMarkupMin.Core.XmlMinificationSettings">XmlMinification&shy;Settings</code></td>
+			<td>Instance of <code title="WebMarkupMin.Core.XmlMinificationSettings">XmlMinification&shy;Settings</code> class</td>
 			<td>
 				XML minification settings.
 			</td>
