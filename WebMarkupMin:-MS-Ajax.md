@@ -1,0 +1,1 @@
+WebMarkupMin.MsAjax contains 2 minifier-adapters: <code title="WebMarkupMin.MsAjax.MsAjaxCssMinifier">MsAjaxCssMinifier</code> (for minification of CSS code) and <code title="WebMarkupMin.MsAjax.MsAjaxJsMinifier">MsAjaxJsMinifier</code> (for minification of JS code). These adapters perform minification using the [Microsoft Ajax Minifier](http://ajaxmin.codeplex.com/).
