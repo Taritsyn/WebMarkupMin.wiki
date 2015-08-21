@@ -12,7 +12,7 @@ HTTP modules, that you want to use, you need to register in the `Web.config` fil
 ```xml
 <?xml version="1.0"?>
 <configuration>
-	&hellip;
+	…
 	<system.webServer>
 		<modules>
 			<add name="HtmlMinificationModule"
@@ -24,9 +24,9 @@ HTTP modules, that you want to use, you need to register in the `Web.config` fil
 			<add name="HttpCompressionModule"
 				type="WebMarkupMin.AspNet4.HttpModules.HttpCompressionModule, WebMarkupMin.AspNet4.HttpModules" />
 		</modules>
-		&hellip;
+		…
 	</system.webServer>
-	&hellip;
+	…
 </configuration>
 ```
 
