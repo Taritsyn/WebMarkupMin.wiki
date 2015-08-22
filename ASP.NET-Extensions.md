@@ -70,7 +70,7 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 
 ### HTML minification manager and options
 
-<code title="WebMarkupMin.AspNet4.Common.HtmlMinificationManager">HtmlMinificationManager</code> and <code title="WebMarkupMin.AspNet5.HtmlMinificationOptions">HtmlMinificationOptions</code> classes have the following common properties:
+<code title="WebMarkupMin.AspNet4.Common.HtmlMinificationManager or WebMarkupMin.AspNet5.HtmlMinificationManager">HtmlMinificationManager</code> and <code title="WebMarkupMin.AspNet5.HtmlMinificationOptions">HtmlMinificationOptions</code> classes have the following common properties:
 
 <table border="1">
 	<thead>
@@ -136,7 +136,7 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 
 ### XHTML minification manager and options
 
-<code title="WebMarkupMin.AspNet4.Common.XhtmlMinificationManager">XhtmlMinificationManager</code> and <code title="WebMarkupMin.AspNet5.XhtmlMinificationOptions">XhtmlMinificationOptions</code> classes have the following common properties:
+<code title="WebMarkupMin.AspNet4.Common.XhtmlMinificationManager or WebMarkupMin.AspNet5.XhtmlMinificationManager">XhtmlMinificationManager</code> and <code title="WebMarkupMin.AspNet5.XhtmlMinificationOptions">XhtmlMinificationOptions</code> classes have the following common properties:
 
 <table border="1">
 	<thead>
@@ -201,7 +201,7 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 
 ### XML minification manager and options
 
-<code title="WebMarkupMin.AspNet4.Common.XmlMinificationManager">XmlMinificationManager</code> and <code title="WebMarkupMin.AspNet5.XmlMinificationOptions">XmlMinificationOptions</code> classes have the following common properties:
+<code title="WebMarkupMin.AspNet4.Common.XmlMinificationManager or WebMarkupMin.AspNet5.XmlMinificationManager">XmlMinificationManager</code> and <code title="WebMarkupMin.AspNet5.XmlMinificationOptions">XmlMinificationOptions</code> classes have the following common properties:
 
 <table border="1">
 	<thead>
@@ -249,3 +249,7 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 		</tr>
 	</tbody>
 </table>
+
+## HTTP compression manager
+
+<code title="WebMarkupMin.AspNet4.Common.HttpCompressionManager or WebMarkupMin.AspNet5.HttpCompressionManager">HttpCompressionManager</code> class is responsible for compression of text content by using GZip or Deflate algorithm. Decision about which algorithm to use depends on the value of `Accept-Encoding` HTTP header, if browser supports both algorithms, then preference is given to Deflate algorithm.
