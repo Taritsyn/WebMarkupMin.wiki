@@ -13,3 +13,4 @@
 	* [ASP.NET 4.X Extensions](/Taritsyn/WebMarkupMin/wiki/ASP.NET-4.X-Extensions)
 		* [HTTP modules](/Taritsyn/WebMarkupMin/wiki/WebMarkupMin:-ASP.NET-4.X-HTTP-modules)
 		* [MVC](/Taritsyn/WebMarkupMin/wiki/WebMarkupMin:-ASP.NET-4.X-MVC)
+		* [Web Forms](/Taritsyn/WebMarkupMin/wiki/WebMarkupMin:-ASP.NET-4.X-Web-Forms)
