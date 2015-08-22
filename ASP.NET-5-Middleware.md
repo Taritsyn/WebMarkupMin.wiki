@@ -20,12 +20,10 @@ namespace WebMarkupMin.Sample.AspNet5Core.Mvc6
 	public class Startup
 	{
 		…
-
 		// This method gets called by the runtime.
 		public void ConfigureServices(IServiceCollection services)
 		{
 			…
-
 			// Add WebMarkupMin services to the services container.
 			services.AddWebMarkupMin()
 				.AddHtmlMinification()
