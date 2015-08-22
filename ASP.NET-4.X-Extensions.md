@@ -73,7 +73,7 @@ In order for these configuration settings to take effect, you must also add the 
 
 ```csharp
 using System.Web;
-...
+…
 using System.Web.Routing;
 
 using WebMarkupMin.AspNet4.Common;
@@ -84,10 +84,10 @@ namespace WebMarkupMin.Sample.AspNet4.Mvc4
 	{
 		protected void Application_Start()
 		{
-			...
+			…
 			RouteConfig.RegisterRoutes(RouteTable.Routes);
 			WebMarkupMinConfig.Configure(WebMarkupMinConfiguration.Instance);
-			...
+			…
 		}
 	}
 }
@@ -96,7 +96,7 @@ namespace WebMarkupMin.Sample.AspNet4.Mvc4
 In ASP.NET Web Pages sites instead of the `App_Start/WebMarkupMinConfig.cs` and `Global.asax` files is used only one file - `_AppStart.cshtml`:
 
 ```csharp
-...
+…
 @using WebMarkupMin.AspNet.Common;
 @using WebMarkupMin.AspNet.Common.UrlMatchers;
 @using WebMarkupMin.AspNet4.Common;
@@ -105,7 +105,7 @@ In ASP.NET Web Pages sites instead of the `App_Start/WebMarkupMinConfig.cs` and 
 @using WebMarkupMin.Yui;
 
 @{
-	...
+	…
 	WebMarkupMinConfiguration configuration =
 		WebMarkupMinConfiguration.Instance;
 	configuration.AllowMinificationInDebugMode = true;
@@ -148,7 +148,7 @@ In ASP.NET Web Pages sites instead of the `App_Start/WebMarkupMinConfig.cs` and 
 	XmlMinificationSettings xmlMinificationSettings = 
 		xmlMinificationManager.MinificationSettings;
 	xmlMinificationSettings.CollapseTagsWithoutContent = true;
-	...
+	…
 }
 ```
 
