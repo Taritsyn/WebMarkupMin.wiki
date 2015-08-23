@@ -1,3 +1,7 @@
+WebMarkupMin.AspNet5 package is suitable for use in web applications written in ASP.NET 5.
+
+WebMarkupMin.AspNet5 package contains one ASP.NET 5 Middleware - <code title="WebMarkupMin.AspNet5.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code>.
+
 ## WebMarkupMin options
 
 <code title="WebMarkupMin.AspNet5.WebMarkupMinOptions">WebMarkupMinOptions</code> class in addition to properties, that inherited from  <code title="WebMarkupMin.AspNet.Common.WebMarkupMinConfigurationBase">WebMarkupMinConfigurationBase</code> class, also has its own properties:
