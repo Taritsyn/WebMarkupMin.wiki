@@ -1,0 +1,177 @@
+## WebMarkupMin options
+
+<code title="WebMarkupMin.AspNet5.WebMarkupMinOptions">WebMarkupMinOptions</code> class in addition to properties, that inherited from  <code title="WebMarkupMin.AspNet.Common.WebMarkupMinConfigurationBase">WebMarkupMinConfigurationBase</code> class, also has its own properties:
+
+<table border="1">
+	<thead>
+		<tr valign="top">
+			<th>Property name</th>
+			<th>Data type</th>
+			<th>Default value</th>
+			<th>Description</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td><code>AllowMinification&shy;InDevelopmentEnvironment</code></td>
+			<td><code title="System.Boolean">Boolean</code></td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to allow markup minification if the current hosting environment name is <code>Development</code>.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>AllowCompression&shy;InDevelopmentEnvironment</code></td>
+			<td><code title="System.Boolean">Boolean</code></td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to allow HTTP compression of content if the current hosting environment name is <code>Development</code>.
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+## Specificity of configuration
+
+In ASP.NET 5 applications configuring of WebMarkupMin maked in `Startup.cs`:
+
+```csharp
+using Microsoft.AspNet.Builder;
+using Microsoft.AspNet.Hosting;
+using Microsoft.Framework.Configuration;
+using Microsoft.Framework.DependencyInjection;
+using Microsoft.Framework.Logging;
+using Microsoft.Framework.Runtime;
+
+using WebMarkupMin.AspNet5;
+…
+
+namespace WebMarkupMin.Sample.AspNet5.Mvc6
+{
+	public class Startup
+	{
+		…
+		// This method gets called by the runtime.
+		public void ConfigureServices(IServiceCollection services)
+		{
+			…
+			// Add WebMarkupMin services to the services container.
+			services.AddWebMarkupMin()
+				.AddHtmlMinification()
+				.AddXmlMinification()
+				.AddHttpCompression()
+				;
+
+			// Add MVC services to the services container.
+			services.AddMvc();
+			…
+		}
+
+		// Configure is called after ConfigureServices is called.
+		public void Configure(IApplicationBuilder app, IHostingEnvironment env,
+			ILoggerFactory loggerFactory)
+		{
+			…
+			app.UseWebMarkupMin();
+
+			// Add MVC to the request pipeline.
+			app.UseMvc(routes =>
+			{
+				…
+			});
+		}
+	}
+}
+```
+
+In the `ConfigureServices` method of `Startup` class is performed setup of the dependency injection. Using the <code title="WebMarkupMin.AspNet5.WebMarkupMinServiceCollectionExtensions.AddWebMarkupMin">AddWebMarkupMin</code> extension method and its child methods (<code title="WebMarkupMin.AspNet5.WebMarkupMinServicesBuilder.AddHtmlMinification">AddHtmlMinification</code>, <code title="WebMarkupMin.AspNet5.WebMarkupMinServicesBuilder.AddXmlMinification">AddXmlMinification</code> and <code title="WebMarkupMin.AspNet5.WebMarkupMinServicesBuilder.AddHttpCompression">AddHttpCompression</code>) we add WebMarkupMin services to the services container:
+
+ 1. <code title="WebMarkupMin.AspNet5.WebMarkupMinServiceCollectionExtensions.AddWebMarkupMin">AddWebMarkupMin</code> method adds a following services in the form of singletons: <code title="WebMarkupMin.Core.Loggers.ThrowExceptionLogger">ThrowExceptionLogger</code> (implementation of <code title="WebMarkupMin.Core.Loggers.ILogger">ILogger</code> interface), <code title="WebMarkupMin.Core.KristensenCssMinifierFactory">KristensenCssMinifierFactory</code> (implementation of <code title="WebMarkupMin.Core.ICssMinifierFactory">ICssMinifierFactory</code> interface) and <code title="WebMarkupMin.Core.CrockfordJsMinifierFactory">CrockfordJsMinifierFactory</code> (implementation of <code title="WebMarkupMin.Core.IJsMinifierFactory">IJsMinifierFactory</code> interface).
+ 2. <code title="WebMarkupMin.AspNet5.WebMarkupMinServicesBuilder.AddHtmlMinification">AddHtmlMinification</code> method adds a <code title="WebMarkupMin.AspNet5.HtmlMinificationManager">HtmlMinificationManager</code> (implementation of <code title="WebMarkupMin.AspNet.Common.IHtmlMinificationManager">IHtmlMinificationManager</code> interface) service in the form of singleton. Also there is a similar method – <code title="WebMarkupMin.AspNet5.WebMarkupMinServicesBuilder.AddXhtmlMinification">AddXhtmlMinification</code>, which registers <code title="WebMarkupMin.AspNet5.XhtmlMinificationManager">XhtmlMinificationManager</code> class as an implementation of <code title="WebMarkupMin.AspNet.Common.IXhtmlMinificationManager">IXhtmlMinificationManager</code> interface.
+ 3. <code title="WebMarkupMin.AspNet5.WebMarkupMinServicesBuilder.AddXmlMinification">AddXmlMinification</code> method adds a <code title="WebMarkupMin.AspNet5.XmlMinificationManager">XmlMinificationManager</code> (implementation of <code title="WebMarkupMin.AspNet.Common.IXmlMinificationManager">IXmlMinificationManager</code> interface) service in the form of singleton.
+ 4. <code title="WebMarkupMin.AspNet5.WebMarkupMinServicesBuilder.AddHttpCompression">AddHttpCompression</code> method adds a <code title="WebMarkupMin.AspNet5.HttpCompressionManager">HttpCompressionManager</code> (implementation of <code title="WebMarkupMin.AspNet.Common.IHttpCompressionManager">IHttpCompressionManager</code> interface) service in the form of singleton.
+
+In fact, child methods are responsible for plugging of individual WebMarkupMin features (for example, if you do not call <code title="WebMarkupMin.AspNet5.WebMarkupMinServicesBuilder.AddHtmlMinification">AddHtmlMinification</code> method, then HTML minification will not be available).
+
+
+In the `Configure` method of `Startup` class is performed registration of middlewares. Using the <code title="WebMarkupMin.AspNet5.BuilderExtensions.UseWebMarkupMin">UseWebMarkupMin</code> method we add an instance of <code title="WebMarkupMin.AspNet5.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code> class to the ASP.NET request pipeline. Calling of this method must be done directly before calling of `UseMvc` method, because <code title="Microsoft.AspNet.Builder.RouterMiddleware">RouterMiddleware</code> completes call chain of middlewares.
+
+Consider a example of advanced configuring of the WebMarkupMin services:
+
+```csharp
+using System.Collections.Generic;
+
+using Microsoft.AspNet.Builder;
+using Microsoft.AspNet.Hosting;
+using Microsoft.Framework.Configuration;
+using Microsoft.Framework.DependencyInjection;
+using Microsoft.Framework.Logging;
+using Microsoft.Framework.Runtime;
+
+using WebMarkupMin.AspNet.Common.UrlMatchers;
+using WebMarkupMin.AspNet5;
+using WebMarkupMin.Core;
+using WebMarkupMin.MsAjax;
+…
+using WebMarkupMin.Yui;
+
+namespace WebMarkupMin.Sample.AspNet5.Mvc6
+{
+	public class Startup
+	{
+		…
+		// This method gets called by the runtime.
+		public void ConfigureServices(IServiceCollection services)
+		{
+			…
+			// Add WebMarkupMin services to the services container.
+			services.AddWebMarkupMin(options => {
+					options.AllowMinificationInDevelopmentEnvironment = true;
+					options.AllowCompressionInDevelopmentEnvironment = true;
+				})
+				.AddHtmlMinification(options =>
+				{
+					options.ExcludedPages = new List<IUrlMatcher>
+					{
+						new WildcardUrlMatcher("/minifiers/x*ml-minifier"),
+						new ExactUrlMatcher("/contact")
+					};
+
+					HtmlMinificationSettings settings = options.MinificationSettings;
+					settings.RemoveRedundantAttributes = true;
+					settings.RemoveHttpProtocolFromAttributes = true;
+					settings.RemoveHttpsProtocolFromAttributes = true;
+
+					options.CssMinifierFactory = new MsAjaxCssMinifierFactory();
+					options.JsMinifierFactory = new MsAjaxJsMinifierFactory();
+				})
+				.AddXhtmlMinification(options =>
+				{
+					options.IncludedPages = new List<IUrlMatcher>
+					{
+						new WildcardUrlMatcher("/minifiers/x*ml-minifier"),
+						new ExactUrlMatcher("/contact")
+					};
+
+					XhtmlMinificationSettings settings = options.MinificationSettings;
+					settings.RemoveRedundantAttributes = true;
+					settings.RemoveHttpProtocolFromAttributes = true;
+					settings.RemoveHttpsProtocolFromAttributes = true;
+
+					options.CssMinifierFactory = new YuiCssMinifierFactory();
+					options.JsMinifierFactory = new YuiJsMinifierFactory();
+				})
+				.AddXmlMinification(options => {
+					XmlMinificationSettings settings = options.MinificationSettings;
+					settings.CollapseTagsWithoutContent = true;
+				})
+				.AddHttpCompression()
+				;
+			…
+		}
+		…
+	}
+}
+```
+
+From the above code it is seen, that the WebMarkupMin methods (<code title="WebMarkupMin.AspNet5.WebMarkupMinServiceCollectionExtensions.AddWebMarkupMin">AddWebMarkupMin</code>, <code title="WebMarkupMin.AspNet5.WebMarkupMinServicesBuilder.AddHtmlMinification">AddHtmlMinification</code>, <code title="WebMarkupMin.AspNet5.WebMarkupMinServicesBuilder.AddXhtmlMinification">AddXhtmlMinification</code> and <code title="WebMarkupMin.AspNet5.WebMarkupMinServicesBuilder.AddXmlMinification">AddXmlMinification</code>) now take delegates as parameters, through which you can specify the markup minification options (<code title="WebMarkupMin.AspNet5.WebMarkupMinOptions">WebMarkupMinOptions</code>, <code title="WebMarkupMin.AspNet5.HtmlMinificationOptions">HtmlMinificationOptions</code>, <code title="WebMarkupMin.AspNet5.XhtmlMinificationOptions">XhtmlMinificationOptions</code> and <code title="WebMarkupMin.AspNet5.XmlMinificationOptions">XmlMinificationOptions</code>).
