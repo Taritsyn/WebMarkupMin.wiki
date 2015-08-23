@@ -1,5 +1,38 @@
 Configuration of ASP.NET 4.X extensions are made through special classes: <code title="WebMarkupMin.AspNet4.Common.WebMarkupMinConfiguration">WebMarkupMinConfiguration</code>, <code title="WebMarkupMin.AspNet4.Common.HtmlMinificationManager">HtmlMinificationManager</code>, <code title="WebMarkupMin.AspNet4.Common.XhtmlMinificationManager">XhtmlMinificationManager</code> and <code title="WebMarkupMin.AspNet4.Common.XmlMinificationManager">XmlMinificationManager</code>.
 
+## WebMarkupMin configuration
+
+<code title="WebMarkupMin.AspNet4.Common.WebMarkupMinConfiguration">WebMarkupMinConfiguration</code> class in addition to properties, that inherited from  <code title="WebMarkupMin.AspNet.Common.WebMarkupMinConfigurationBase">WebMarkupMinConfigurationBase</code> class, also has its own properties:
+
+<table border="1">
+	<thead>
+		<tr valign="top">
+			<th>Property name</th>
+			<th>Data type</th>
+			<th>Default value</th>
+			<th>Description</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td><code>AllowMinification&shy;InDebugMode</code></td>
+			<td><code title="System.Boolean">Boolean</code></td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to allow markup minification during debugging.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>AllowCompression&shy;InDebugMode</code></td>
+			<td><code title="System.Boolean">Boolean</code></td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to allow HTTP compression of content during debugging.
+			</td>
+		</tr>
+	</tbody>
+</table>
+
 ## Specificity of configuration
 
 Configuring of WebMarkupMin in many ways resembles configuration of the [Microsoft ASP.NET Web Optimization Framework](http://aspnetoptimization.codeplex.com/).
@@ -164,36 +197,3 @@ Similarly, you can change the logger, that is used by default:
 ```csharp
 DefaultLogger.Current = new MyLogger();
 ```
-
-## WebMarkupMin configuration
-
-<code title="WebMarkupMin.AspNet4.Common.WebMarkupMinConfiguration">WebMarkupMinConfiguration</code> class in addition to properties, that inherited from  <code title="WebMarkupMin.AspNet.Common.WebMarkupMinConfigurationBase">WebMarkupMinConfigurationBase</code> class, also has its own properties:
-
-<table border="1">
-	<thead>
-		<tr valign="top">
-			<th>Property name</th>
-			<th>Data type</th>
-			<th>Default value</th>
-			<th>Description</th>
-		</tr>
-	</thead>
-	<tbody>
-		<tr valign="top">
-			<td><code>AllowMinification&shy;InDebugMode</code></td>
-			<td><code title="System.Boolean">Boolean</code></td>
-			<td><code>false</code></td>
-			<td>
-				Flag for whether to allow markup minification during debugging.
-			</td>
-		</tr>
-		<tr valign="top">
-			<td><code>AllowCompression&shy;InDebugMode</code></td>
-			<td><code title="System.Boolean">Boolean</code></td>
-			<td><code>false</code></td>
-			<td>
-				Flag for whether to allow HTTP compression of content during debugging.
-			</td>
-		</tr>
-	</tbody>
-</table>
