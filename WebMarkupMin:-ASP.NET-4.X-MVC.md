@@ -73,7 +73,7 @@ namespace WebMarkupMin.Sample.AspNet4.Mvc4.Controllers
 }
 ```
 
-In addition, in version 2.X you can apply the action filters at the level of application. For this you need to edit the `App_Start/FilterConfig.cs` file as follows:
+In addition, in version 2.X you can apply the action filters at the level of whole application. For this you need to edit the `App_Start/FilterConfig.cs` file as follows:
 
 ```csharp
 using System.Web.Mvc;
