@@ -151,9 +151,9 @@ namespace WebMarkupMin.Sample.ConsoleApplication
 }
 ```
 
-This example is also very similar to analogous example for the HTML Minifier. Its main difference is that when you create an instance of the `XmlMinifier` class, there is no need to pass CSS and JS minifiers to its constructor.
+This example is also very similar to analogous example for the HTML Minifier. Its main difference is that when you create an instance of the <code title="WebMarkupMin.Core.XmlMinifier">XmlMinifier</code> class, there is no need to pass CSS and JS minifiers to its constructor.
 
-Let's consider in detail properties of the `XmlMinificationSettings` class:
+Let's consider in detail properties of the <code title="WebMarkupMin.Core.XmlMinificationSettings">XmlMinificationSettings</code> class:
 
 <table border="1">
 	<thead>
@@ -167,7 +167,7 @@ Let's consider in detail properties of the `XmlMinificationSettings` class:
 	<tbody>
 		<tr valign="top">
 			<td><code>MinifyWhitespace</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
 				Flag for whether to minify whitespace.
@@ -175,7 +175,7 @@ Let's consider in detail properties of the `XmlMinificationSettings` class:
 		</tr>
 		<tr valign="top">
 			<td><code>RemoveXmlComments</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
 				Flag for whether to remove all XML comments.
@@ -183,7 +183,7 @@ Let's consider in detail properties of the `XmlMinificationSettings` class:
 		</tr>
 		<tr valign="top">
 			<td><code>RenderEmptyTagsWithSpace</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>
 				Flag for whether to allow the inserting space before slash in empty tag.
@@ -191,7 +191,7 @@ Let's consider in detail properties of the `XmlMinificationSettings` class:
 		</tr>
 		<tr valign="top">
 			<td><code>CollapseTagsWithoutContent</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>
 				Flag for whether to collapse tags without content (for example, <code>&lt;node&gt;&lt;/node&gt;</code> is transforms to <code>&lt;node/&gt;</code>).
