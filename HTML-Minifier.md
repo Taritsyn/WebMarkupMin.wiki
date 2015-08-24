@@ -71,7 +71,7 @@ namespace WebMarkupMin.Sample.ConsoleApplication
 }
 ```
 
-First we create an instance of the `HtmlMinifier` class, and then call its the `Minify` method with the following parameters: first parameter contains HTML code, and second - flag for whether to allow generate minification statistics (default value - `false`, because generation of statistics requires time and additional resources). `Minify` method returns an object of the `MarkupMinificationResult` type, which has the following properties:
+First we create an instance of the <code title="WebMarkupMin.Core.HtmlMinifier">HtmlMinifier</code> class, and then call its the `Minify` method with the following parameters: first parameter contains HTML code, and second - flag for whether to allow generate minification statistics (default value - `false`, because generation of statistics requires time and additional resources). `Minify` method returns an object of the <code title="WebMarkupMin.Core.MarkupMinificationResult">MarkupMinificationResult</code> type, which has the following properties:
 
 * `MinifiedContent` - minified HTML code;
 * `Errors` - list of errors, that occurred during minification;
@@ -151,14 +151,14 @@ namespace WebMarkupMin.Sample.ConsoleApplication
 }
 ```
 
-When creating an instance of the `HtmlMinifier` class, we pass through the constructor: HTML minification settings, CSS minifier, JS minifier and logger. In the `Minify` method passed another two additional parameters:
+When creating an instance of the <code title="WebMarkupMin.Core.HtmlMinifier">HtmlMinifier</code> class, we pass through the constructor: HTML minification settings, CSS minifier, JS minifier and logger. In the `Minify` method passed another two additional parameters:
 
 * `fileContext`. Can contain a path to the file or URL of the web page. The value of this parameter is used when logging.
 * `encoding`. Contains a text encoding, which is used in the minification process and statistics generation.
 
 The values of parameters in the above code correspond to the default values.
 
-And now let's consider in detail properties of the `HtmlMinificationSettings` class:
+And now let's consider in detail properties of the <code title="WebMarkupMin.Core.HtmlMinificationSettings">HtmlMinificationSettings</code> class:
 
 <table border="1" style="font-size: 0.7em">
 	<thead>
@@ -172,7 +172,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 	<tbody>
 		<tr valign="top">
 			<td><code>WhitespaceMinificationMode</code></td>
-			<td>Enumeration</td>
+			<td><code title="WebMarkupMin.Core.WhitespaceMinificationMode">WhitespaceMinificationMode</code> enumeration</td>
 			<td><code>Medium</code></td>
 			<td>
 				Whitespace minification mode. Can take the following values:
@@ -185,7 +185,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>RemoveHtmlComments</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
 				Flag for whether to remove all HTML comments, except conditional, noindex, KnockoutJS containerless comments and AngularJS comment directives.
@@ -193,7 +193,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>RemoveHtmlComments&shy;FromScriptsAndStyles</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
 				Flag for whether to remove HTML comments from <code>script</code> and <code>style</code> tags.
@@ -201,7 +201,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>RemoveCdataSections&shy;FromScriptsAndStyles</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
 				Flag for whether to remove CDATA sections from <code>script</code> and <code>style</code> tags.
@@ -209,7 +209,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>UseShortDoctype</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
 				Flag for whether to replace existing document type declaration by short declaration - <code>&lt;!DOCTYPE html&gt;</code>.
@@ -217,7 +217,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>UseMetaCharsetTag</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
 				Flag for whether to replace <code>&lt;meta http-equiv="content-type" content="text/html; charset=&hellip;"&gt;</code> tag by <code>&lt;meta charset="&hellip;"&gt;</code> tag
@@ -225,7 +225,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>EmptyTagRenderMode</code></td>
-			<td>Enumeration</td>
+			<td><code title="WebMarkupMin.Core.HtmlEmptyTagRenderMode">HtmlEmptyTagRenderMode</code> enumeration</td>
 			<td><code>NoSlash</code></td>
 			<td>
 				Render mode of HTML empty tag. Can take the following values:
@@ -238,7 +238,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>RemoveOptionalEndTags</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
 				Flag for whether to remove optional end tags (<code>html</code>, <code>head</code>, <code>body</code>, <code>p</code>, <code>li</code>, <code>dt</code>, <code>dd</code>, <code>rt</code>, <code>rp</code>, <code>optgroup</code>, <code>option</code>, <code>colgroup</code>, <code>thead</code>, <code>tfoot</code>, <code>tbody</code>, <code>tr</code>, <code>th</code> and <code>td</code>).
@@ -246,7 +246,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>RemoveTagsWithoutContent</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>
 				Flag for whether to remove tags without content, except for <code>textarea</code>, <code>tr</code>, <code>th</code> and <code>td</code> tags, and tags with <code>class</code>, <code>id</code>, <code>name</code>, <code>role</code>, <code>src</code> and <code>data-*</code> attributes.
@@ -254,7 +254,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>CollapseBooleanAttributes</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
 				Flag for whether to remove values from boolean attributes (for example, <code>checked="checked"</code> is transforms to <code>checked</code>).
@@ -262,7 +262,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>RemoveEmptyAttributes</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
 				Flag for whether to remove attributes, which have empty value (valid attributes are: <code>class</code>, <code>id</code>, <code>name</code>, <code>style</code>, <code>title</code>, <code>lang</code>, <code>dir</code>, event attributes, <code>action</code> attribute of <code>form</code> tag and <code>value</code> attribute of <code>input</code> tag).
@@ -270,7 +270,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>AttributeQuotesRemovalMode</code></td>
-			<td>Enumeration</td>
+			<td><code title="WebMarkupMin.Core.HtmlAttributeQuotesRemovalMode">HtmlAttributeQuotesRemovalMode</code> enumeration</td>
 			<td><code>Html5</code></td>
 			<td>
 				HTML attribute quotes removal mode. Can take the following values:
@@ -283,7 +283,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>RemoveRedundantAttributes</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>
 				<ul>
@@ -299,7 +299,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>RemoveJsTypeAttributes</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
 				Flag for whether to remove <code>type="text/javascript"</code> attributes from <code>script</code> tags.
@@ -307,7 +307,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>RemoveCssTypeAttributes</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
 				Flag for whether to remove <code>type="text/css"</code> attributes from <code>style</code> and <code>link</code> tags.
@@ -315,7 +315,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>RemoveHttpProtocol&shy;FromAttributes</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>
 				Flag for whether to remove the HTTP protocol portion (<code>http:</code>) from URI-based attributes (tags marked with <code>rel="external"</code> are skipped).
@@ -323,7 +323,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>RemoveHttpsProtocol&shy;FromAttributes</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>
 				Flag for whether to remove the HTTPS protocol portion (<code>https:</code>) from URI-based attributes (tags marked with <code>rel="external"</code> are skipped).
@@ -331,7 +331,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>RemoveJsProtocol&shy;FromAttributes</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
 				Flag for whether to remove the <code>javascript:</code> pseudo-protocol portion from event attributes.
@@ -339,7 +339,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>MinifyEmbeddedCssCode</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
 				Flag for whether to minify CSS code in <code>style</code> tags.
@@ -347,7 +347,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>MinifyInlineCssCode</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
 				Flag for whether to minify CSS code in <code>style</code> attributes.
@@ -355,7 +355,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>MinifyEmbeddedJsCode</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
 				Flag for whether to minify JS code in <code>script</code> tags.
@@ -363,7 +363,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>MinifyInlineJsCode</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
 				Flag for whether to minify JS code in event attributes and hyperlinks with <code>javascript:</code> pseudo-protocol.
@@ -371,15 +371,15 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>ProcessableScriptTypeList</code></td>
-			<td>String</td>
-			<td>empty string</td>
+			<td><code title="System.String">String</code></td>
+			<td>Empty string</td>
 			<td>
 				Comma-separated list of types of <code>script</code> tags, that are processed by minifier (e.g. <code>"text/html, text/ng-template"</code>). Currently only supported the KnockoutJS, Kendo UI MVVM and AngularJS views.
 			</td>
 		</tr>
 		<tr valign="top">
 			<td><code>MinifyKnockout&shy;BindingExpressions</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>
 				Flag for whether to minify the KnockoutJS binding expressions in <code>data-bind</code> attributes and containerless comments.
@@ -387,7 +387,7 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>MinifyAngular&shy;BindingExpressions</code></td>
-			<td>Boolean</td>
+			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>
 				Flag for whether to minify the AngularJS binding expressions in Mustache-style tags (<code>{{}}</code>) and directives.
@@ -395,8 +395,8 @@ And now let's consider in detail properties of the `HtmlMinificationSettings` cl
 		</tr>
 		<tr valign="top">
 			<td><code>CustomAngularDirectiveList</code></td>
-			<td>String</td>
-			<td>empty string</td>
+			<td><code title="System.String">String</code></td>
+			<td>Empty string</td>
 			<td>
 				Comma-separated list of names of custom AngularJS directives (e.g. <code>"myDir, btfCarousel"</code>), that contain expressions. If value of the <code>MinifyAngularBindingExpressions</code> property equal to <code>true</code>, then the expressions in custom directives will be minified.
 			</td>
