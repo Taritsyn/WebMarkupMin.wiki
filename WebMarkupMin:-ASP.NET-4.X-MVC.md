@@ -50,3 +50,48 @@ namespace WebMarkupMin.Sample.AspNet4.Mvc4.Controllers
 ```
 
 Because markup minification and HTTP compression require time and server resources, then we cache the result of their work by using <code title="System.Web.Mvc.OutputCacheAttribute">OutputCacheAttribute</code>.
+
+Unlike older versions of WebMarkupMin, in version 2.X you can apply the action filters to controllers:
+
+```csharp
+…
+using System.Web.Mvc;
+
+using WebMarkupMin.AspNet4.Mvc;
+…
+
+namespace WebMarkupMin.Sample.AspNet4.Mvc4.Controllers
+{
+	[CompressContent]
+	[MinifyHtml]
+	[MinifyXml]
+	…
+	public class HomeController : Controller
+	{
+		…
+	}
+}
+```
+
+In addition, in version 2.X you can apply the action filters at the level of application. For this you need to edit the `App_Start/FilterConfig.cs` file as follows:
+
+```csharp
+using System.Web.Mvc;
+
+using WebMarkupMin.AspNet4.Mvc;
+
+namespace WebMarkupMin.Sample.AspNet4.Mvc4
+{
+	public class FilterConfig
+	{
+		public static void RegisterGlobalFilters(GlobalFilterCollection filters)
+		{
+			…
+			filters.Add(new CompressContentAttribute());
+			filters.Add(new MinifyHtmlAttribute());
+			filters.Add(new MinifyXmlAttribute());
+			…
+		}
+	}
+}
+```
