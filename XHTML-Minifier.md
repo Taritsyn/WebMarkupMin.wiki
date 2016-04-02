@@ -33,7 +33,7 @@ Let's consider in detail properties of the <code title="WebMarkupMin.Core.XhtmlM
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
-				Flag for whether to remove all HTML comments, except conditional, noindex, KnockoutJS containerless comments and AngularJS comment directives.
+				Flag for whether to remove all HTML comments, except conditional, noindex, KnockoutJS containerless comments and AngularJS 1.X comment directives.
 			</td>
 		</tr>
 		<tr valign="top">
@@ -73,7 +73,7 @@ Let's consider in detail properties of the <code title="WebMarkupMin.Core.XhtmlM
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>
-				Flag for whether to remove tags without content, except for <code>textarea</code>, <code>tr</code>, <code>th</code> and <code>td</code> tags, and tags with <code>class</code>, <code>id</code>, <code>name</code>, <code>role</code>, <code>src</code> and <code>data-*</code> attributes.
+				Flag for whether to remove tags without content, except for <code>textarea</code>, <code>tr</code>, <code>th</code> and <code>td</code> tags, and tags with <code>class</code>, <code>id</code>, <code>name</code>, <code>role</code>, <code>src</code> and custom attributes.
 			</td>
 		</tr>
 		<tr valign="top">
@@ -162,7 +162,7 @@ Let's consider in detail properties of the <code title="WebMarkupMin.Core.XhtmlM
 			<td><code title="System.String">String</code></td>
 			<td>Empty string</td>
 			<td>
-				Comma-separated list of types of <code>script</code> tags, that are processed by minifier (e.g. <code>"text/html, text/ng-template"</code>). Currently only supported the KnockoutJS, Kendo UI MVVM and AngularJS views.
+				Comma-separated list of types of <code>script</code> tags, that are processed by minifier (e.g. <code>"text/html, text/ng-template"</code>). Currently only supported the KnockoutJS, Kendo UI MVVM and AngularJS 1.X views.
 			</td>
 		</tr>
 		<tr valign="top">
@@ -178,7 +178,7 @@ Let's consider in detail properties of the <code title="WebMarkupMin.Core.XhtmlM
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>
-				Flag for whether to minify the AngularJS binding expressions in Mustache-style tags (<code>{{}}</code>) and directives.
+				Flag for whether to minify the AngularJS 1.X binding expressions in Mustache-style tags (<code>{{}}</code>) and directives.
 			</td>
 		</tr>
 		<tr valign="top">
@@ -186,7 +186,7 @@ Let's consider in detail properties of the <code title="WebMarkupMin.Core.XhtmlM
 			<td><code title="System.String">String</code></td>
 			<td>Empty string</td>
 			<td>
-				Comma-separated list of names of custom AngularJS directives (e.g. <code>"myDir, btfCarousel"</code>), that contain expressions. If value of the <code>MinifyAngularBindingExpressions</code> property equal to <code>true</code>, then the expressions in custom directives will be minified.
+				Comma-separated list of names of custom AngularJS 1.X directives (e.g. <code>"myDir, btfCarousel"</code>), that contain expressions. If value of the <code>MinifyAngularBindingExpressions</code> property equal to <code>true</code>, then the expressions in custom directives will be minified.
 			</td>
 		</tr>
 	</tbody>
