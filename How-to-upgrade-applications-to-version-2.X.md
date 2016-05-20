@@ -1,6 +1,6 @@
-In order to install the packages of WebMarkupMin version 2.X you need to upgrade the  NuGet Package Manager to version 2.8.6 or higher.
+In order to install the packages of WebMarkupMin version 2.X you need to upgrade the  NuGet Package Manager to version 3.4.3 or higher.
 
-If you develop ASP.NET 5 application, then you need to start from scratch. About how to do this read in [“ASP.NET Extensions”](/Taritsyn/WebMarkupMin/wiki/ASP.NET-Extensions) and [“WebMarkupMin: ASP.NET 5”](/Taritsyn/WebMarkupMin/wiki/WebMarkupMin:-ASP.NET-5) sections of the documentation.
+If you develop ASP.NET Core 1.X application, then you need to start from scratch. About how to do this read in [“ASP.NET Extensions”](/Taritsyn/WebMarkupMin/wiki/ASP.NET-Extensions) and [“WebMarkupMin: ASP.NET Core 1.X”](/Taritsyn/WebMarkupMin/wiki/WebMarkupMin:-ASP.NET-Core-1.X) sections of the documentation.
 
 The main breaking change of WebMarkupMin version 2.X was refusal from the usage `Web.config` and `App.config` files for configuring of the core and other modules. Now during configuration instead of the declarative approach (using the configuration file) is used in the imperative approach (using the program code).
 
