@@ -40,45 +40,45 @@ WebMarkupMin.AspNetCore1 package contains one ASP.NET Core 1.X Middleware - <cod
 In ASP.NET Core 1.X applications configuring of WebMarkupMin maked in `Startup.cs`:
 
 ```csharp
-using Microsoft.AspNet.Builder;
-using Microsoft.AspNet.Hosting;
-using Microsoft.Framework.Configuration;
-using Microsoft.Framework.DependencyInjection;
-using Microsoft.Framework.Logging;
-using Microsoft.Framework.Runtime;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 using WebMarkupMin.AspNetCore1;
 …
 
-namespace WebMarkupMin.Sample.AspNet5.Mvc6
+namespace WebMarkupMin.Sample.AspNetCore1Full.Mvc1
 {
 	public class Startup
 	{
 		…
 		// This method gets called by the runtime.
+		// Use this method to add services to the container.
 		public void ConfigureServices(IServiceCollection services)
 		{
 			…
-			// Add WebMarkupMin services to the services container.
+			// Add WebMarkupMin services.
 			services.AddWebMarkupMin()
 				.AddHtmlMinification()
 				.AddXmlMinification()
 				.AddHttpCompression()
 				;
 
-			// Add MVC services to the services container.
+			// Add framework services.
 			services.AddMvc();
 			…
 		}
 
-		// Configure is called after ConfigureServices is called.
+		// This method gets called by the runtime.
+		// Use this method to configure the HTTP request pipeline.
 		public void Configure(IApplicationBuilder app, IHostingEnvironment env,
 			ILoggerFactory loggerFactory)
 		{
 			…
 			app.UseWebMarkupMin();
 
-			// Add MVC to the request pipeline.
 			app.UseMvc(routes =>
 			{
 				…
@@ -98,19 +98,18 @@ In the `ConfigureServices` method of `Startup` class is performed setup of the d
 In fact, child methods are responsible for plugging of individual WebMarkupMin features (for example, if you do not call <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddHtmlMinification">AddHtmlMinification</code> method, then HTML minification will not be available).
 
 
-In the `Configure` method of `Startup` class is performed registration of middlewares. Using the <code title="WebMarkupMin.AspNetCore1.BuilderExtensions.UseWebMarkupMin">UseWebMarkupMin</code> method we add an instance of <code title="WebMarkupMin.AspNetCore1.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code> class to the ASP.NET request pipeline. Calling of this method must be done directly before calling of `UseMvc` method, because <code title="Microsoft.AspNet.Builder.RouterMiddleware">RouterMiddleware</code> completes call chain of middlewares.
+In the `Configure` method of `Startup` class is performed registration of middlewares. Using the <code title="WebMarkupMin.AspNetCore1.BuilderExtensions.UseWebMarkupMin">UseWebMarkupMin</code> method we add an instance of <code title="WebMarkupMin.AspNetCore1.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code> class to the ASP.NET request pipeline. Calling of this method must be done directly before calling of `UseMvc` method, because <code title="Microsoft.AspNetCore.Builder.RouterMiddleware">RouterMiddleware</code> completes call chain of middlewares.
 
 Consider a example of advanced configuring of the WebMarkupMin services:
 
 ```csharp
 using System.Collections.Generic;
 
-using Microsoft.AspNet.Builder;
-using Microsoft.AspNet.Hosting;
-using Microsoft.Framework.Configuration;
-using Microsoft.Framework.DependencyInjection;
-using Microsoft.Framework.Logging;
-using Microsoft.Framework.Runtime;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 using WebMarkupMin.AspNet.Common.UrlMatchers;
 using WebMarkupMin.AspNetCore1;
@@ -119,16 +118,17 @@ using WebMarkupMin.MsAjax;
 …
 using WebMarkupMin.Yui;
 
-namespace WebMarkupMin.Sample.AspNet5.Mvc6
+namespace WebMarkupMin.Sample.AspNetCore1Full.Mvc1
 {
 	public class Startup
 	{
 		…
 		// This method gets called by the runtime.
+		// Use this method to add services to the container.
 		public void ConfigureServices(IServiceCollection services)
 		{
 			…
-			// Add WebMarkupMin services to the services container.
+			// Add WebMarkupMin services.
 			services.AddWebMarkupMin(options => {
 					options.AllowMinificationInDevelopmentEnvironment = true;
 					options.AllowCompressionInDevelopmentEnvironment = true;
