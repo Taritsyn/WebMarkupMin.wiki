@@ -1,4 +1,4 @@
-WebMarkupMin.AspNetCore1 package is suitable for use in web applications written in ASP.NET 5.
+WebMarkupMin.AspNetCore1 package is suitable for use in web applications written in ASP.NET Core 1.X.
 
 WebMarkupMin.AspNetCore1 package contains one ASP.NET Core 1.X Middleware - <code title="WebMarkupMin.AspNetCore1.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code>.
 
