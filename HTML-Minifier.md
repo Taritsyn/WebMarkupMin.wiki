@@ -257,7 +257,7 @@ And now let's consider in detail properties of the <code title="WebMarkupMin.Cor
 			<td><code title="System.String">String</code></td>
 			<td>Empty string</td>
 			<td>
-				Comma-separated list of names of optional tags, which should not be removed (e.g. <code>"li, rb, rtc, rt, rp</code>).
+				Comma-separated list of names of optional tags, which should not be removed (e.g. <code>"li, rb, rtc, rt, rp"</code>).
 			</td>
 		</tr>
 		<tr valign="top">
