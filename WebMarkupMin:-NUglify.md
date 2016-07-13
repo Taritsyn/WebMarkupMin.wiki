@@ -1,0 +1,1 @@
+WebMarkupMin.NUglify contains 2 minifier-adapters: <code title="WebMarkupMin.NUglify.NUglifyCssMinifier">NUglifyCssMinifier</code> (for minification of CSS code) and <code title="WebMarkupMin.NUglify.NUglifyJsMinifier">NUglifyJsMinifier</code> (for minification of JS code). These adapters perform minification using the [NUglify](http://github.com/xoofx/NUglify).
