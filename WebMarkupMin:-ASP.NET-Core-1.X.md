@@ -111,6 +111,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
+using WebMarkupMin.AspNet.Common.Compressors;
 using WebMarkupMin.AspNet.Common.UrlMatchers;
 using WebMarkupMin.AspNetCore1;
 using WebMarkupMin.Core;
@@ -165,11 +166,19 @@ namespace WebMarkupMin.Sample.AspNetCore1Full.Mvc1
 					options.CssMinifierFactory = new YuiCssMinifierFactory();
 					options.JsMinifierFactory = new YuiJsMinifierFactory();
 				})
-				.AddXmlMinification(options => {
+				.AddXmlMinification(options =>
+				{
 					XmlMinificationSettings settings = options.MinificationSettings;
 					settings.CollapseTagsWithoutContent = true;
 				})
-				.AddHttpCompression()
+				.AddHttpCompression(options =>
+				{
+					options.CompressorFactories = new List<ICompressorFactory>
+					{
+						new DeflateCompressorFactory(),
+						new GZipCompressorFactory()
+					};
+				})
 				;
 			…
 		}
@@ -178,4 +187,4 @@ namespace WebMarkupMin.Sample.AspNetCore1Full.Mvc1
 }
 ```
 
-From the above code it is seen, that the WebMarkupMin methods (<code title="WebMarkupMin.AspNetCore1.WebMarkupMinServiceCollectionExtensions.AddWebMarkupMin">AddWebMarkupMin</code>, <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddHtmlMinification">AddHtmlMinification</code>, <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddXhtmlMinification">AddXhtmlMinification</code> and <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddXmlMinification">AddXmlMinification</code>) now take delegates as parameters, through which you can specify the markup minification options (<code title="WebMarkupMin.AspNetCore1.WebMarkupMinOptions">WebMarkupMinOptions</code>, <code title="WebMarkupMin.AspNetCore1.HtmlMinificationOptions">HtmlMinificationOptions</code>, <code title="WebMarkupMin.AspNetCore1.XhtmlMinificationOptions">XhtmlMinificationOptions</code> and <code title="WebMarkupMin.AspNetCore1.XmlMinificationOptions">XmlMinificationOptions</code>).
+From the above code it is seen, that the WebMarkupMin methods (<code title="WebMarkupMin.AspNetCore1.WebMarkupMinServiceCollectionExtensions.AddWebMarkupMin">AddWebMarkupMin</code>, <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddHtmlMinification">AddHtmlMinification</code>, <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddXhtmlMinification">AddXhtmlMinification</code>, <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddXmlMinification">AddXmlMinification</code>) and <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddHttpCompression">AddHttpCompression</code> now take delegates as parameters, through which you can specify the markup minification options (<code title="WebMarkupMin.AspNetCore1.WebMarkupMinOptions">WebMarkupMinOptions</code>, <code title="WebMarkupMin.AspNetCore1.HtmlMinificationOptions">HtmlMinificationOptions</code>, <code title="WebMarkupMin.AspNetCore1.XhtmlMinificationOptions">XhtmlMinificationOptions</code>, <code title="WebMarkupMin.AspNetCore1.XmlMinificationOptions">XmlMinificationOptions</code> and <code title="WebMarkupMin.AspNetCore1.HttpCompressionOptions">HttpCompressionOptions</code>).
