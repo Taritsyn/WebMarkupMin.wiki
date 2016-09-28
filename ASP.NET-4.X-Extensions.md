@@ -43,6 +43,7 @@ In ASP.NET MVC and Web Forms applications configuring of WebMarkupMin maked in `
 using System.Collections.Generic;
 
 using WebMarkupMin.AspNet.Common;
+using WebMarkupMin.AspNet.Common.Compressors;
 using WebMarkupMin.AspNet.Common.UrlMatchers;
 using WebMarkupMin.AspNet4.Common;
 using WebMarkupMin.Core;
@@ -97,6 +98,14 @@ namespace WebMarkupMin.Sample.AspNet4.Mvc4
 			XmlMinificationSettings xmlMinificationSettings =
 				xmlMinificationManager.MinificationSettings;
 			xmlMinificationSettings.CollapseTagsWithoutContent = true;
+
+			IHttpCompressionManager httpCompressionManager =
+				HttpCompressionManager.Current;
+			httpCompressionManager.CompressorFactories = new List<ICompressorFactory>
+			{
+				new DeflateCompressorFactory(),
+				new GZipCompressorFactory()
+			};
 		}
 	}
 }
@@ -130,12 +139,15 @@ In ASP.NET Web Pages sites instead of the `App_Start/WebMarkupMinConfig.cs` and 
 
 ```csharp
 …
-@using WebMarkupMin.AspNet.Common;
-@using WebMarkupMin.AspNet.Common.UrlMatchers;
-@using WebMarkupMin.AspNet4.Common;
-@using WebMarkupMin.Core;
-@using WebMarkupMin.MsAjax;
-@using WebMarkupMin.Yui;
+@using System.Collections.Generic
+
+@using WebMarkupMin.AspNet.Common
+@using WebMarkupMin.AspNet.Common.Compressors
+@using WebMarkupMin.AspNet.Common.UrlMatchers
+@using WebMarkupMin.AspNet4.Common
+@using WebMarkupMin.Core
+@using WebMarkupMin.MsAjax
+@using WebMarkupMin.Yui
 
 @{
 	…
@@ -181,6 +193,14 @@ In ASP.NET Web Pages sites instead of the `App_Start/WebMarkupMinConfig.cs` and 
 	XmlMinificationSettings xmlMinificationSettings = 
 		xmlMinificationManager.MinificationSettings;
 	xmlMinificationSettings.CollapseTagsWithoutContent = true;
+
+	IHttpCompressionManager httpCompressionManager =
+		HttpCompressionManager.Current;
+	httpCompressionManager.CompressorFactories = new List<ICompressorFactory>
+	{
+		new DeflateCompressorFactory(),
+		new GZipCompressorFactory()
+	};
 	…
 }
 ```
