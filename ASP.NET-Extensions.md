@@ -3,13 +3,13 @@ Prior to WebMarkupMin version 2.0, configuring of ASP.NET extensions were made b
 The rejection of the declarative approach was due to the following reasons:
 
 1. Microsoft for several years, uses an imperative approach for configuration of individual parts of ASP.NET (for example, Web API or [Web Optimization Framework](http://aspnetoptimization.codeplex.com/)).
-2. ASP.NET Core 1.X no longer supports the `Web.config` files.
+2. ASP.NET Core has only limited support of `Web.config` files (mainly for integration with IIS).
 
-Extensions for ASP.NET 4.X and ASP.NET Core 1.X use different configuration models. In ASP.NET 4.X configuring of extensions are made through special classes: <code title="WebMarkupMin.AspNet4.Common.WebMarkupMinConfiguration">WebMarkupMinConfiguration</code>, <code title="WebMarkupMin.AspNet4.Common.HtmlMinificationManager">HtmlMinificationManager</code>, <code title="WebMarkupMin.AspNet4.Common.XhtmlMinificationManager">XhtmlMinificationManager</code> and <code title="WebMarkupMin.AspNet4.Common.XmlMinificationManager">XmlMinificationManager</code>. In ASP.NET Core 1.X configuration of extension is based on the [Options](https://github.com/aspnet/Options "Microsoft.Extensions.Options") framework and using the following classes: <code title="WebMarkupMin.AspNet5.WebMarkupMinOptions">WebMarkupMinOptions</code>, <code title="WebMarkupMin.AspNet5.HtmlMinificationOptions">HtmlMinificationOptions</code>, <code title="WebMarkupMin.AspNet5.XhtmlMinificationOptions">XhtmlMinificationOptions</code> and <code title="WebMarkupMin.AspNet5.XmlMinificationOptions">XmlMinificationOptions</code>. However, these configuration models have a lot in common.
+Extensions for ASP.NET 4.X and ASP.NET Core 1.X use different configuration models. In ASP.NET 4.X configuring of extensions are made through special classes: <code title="WebMarkupMin.AspNet4.Common.WebMarkupMinConfiguration">WebMarkupMinConfiguration</code>, <code title="WebMarkupMin.AspNet4.Common.HtmlMinificationManager">HtmlMinificationManager</code>, <code title="WebMarkupMin.AspNet4.Common.XhtmlMinificationManager">XhtmlMinificationManager</code>, <code title="WebMarkupMin.AspNet4.Common.XmlMinificationManager">XmlMinificationManager</code> and <code title="WebMarkupMin.AspNet4.Common.HttpCompressionManager">HttpCompressionManager</code>. In ASP.NET Core 1.X configuration of extension is based on the [Options](https://github.com/aspnet/Options "Microsoft.Extensions.Options") framework and using the following classes: <code title="WebMarkupMin.AspNetCore1.WebMarkupMinOptions">WebMarkupMinOptions</code>, <code title="WebMarkupMin.AspNetCore1.HtmlMinificationOptions">HtmlMinificationOptions</code>, <code title="WebMarkupMin.AspNetCore1.XhtmlMinificationOptions">XhtmlMinificationOptions</code>, <code title="WebMarkupMin.AspNetCore1.XmlMinificationOptions">XmlMinificationOptions</code> and <code title="WebMarkupMin.AspNetCore1.HttpCompressionOptions">HttpCompressionOptions</code>. However, these configuration models have a lot in common.
 
 ## WebMarkupMin сommon configuration
 
-<code title="WebMarkupMin.AspNet4.Common.WebMarkupMinConfiguration">WebMarkupMinConfiguration</code> and <code title="WebMarkupMin.AspNet5.WebMarkupMinOptions">WebMarkupMinOptions</code> classes inherit <code title="WebMarkupMin.AspNet.Common.WebMarkupMinConfigurationBase">WebMarkupMinConfigurationBase</code> class, which has the following properties:
+<code title="WebMarkupMin.AspNet4.Common.WebMarkupMinConfiguration">WebMarkupMinConfiguration</code> and <code title="WebMarkupMin.AspNetCore1.WebMarkupMinOptions">WebMarkupMinOptions</code> classes inherit <code title="WebMarkupMin.AspNet.Common.WebMarkupMinConfigurationBase">WebMarkupMinConfigurationBase</code> class, which has the following properties:
 
 <table border="1">
 	<thead>
@@ -70,7 +70,7 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 
 ### HTML minification manager and options
 
-<code title="WebMarkupMin.AspNet4.Common.HtmlMinificationManager or WebMarkupMin.AspNet5.HtmlMinificationManager">HtmlMinificationManager</code> and <code title="WebMarkupMin.AspNet5.HtmlMinificationOptions">HtmlMinificationOptions</code> classes have the following common properties:
+<code title="WebMarkupMin.AspNet4.Common.HtmlMinificationManager or WebMarkupMin.AspNetCore1.HtmlMinificationManager">HtmlMinificationManager</code> and <code title="WebMarkupMin.AspNetCore1.HtmlMinificationOptions">HtmlMinificationOptions</code> classes have the following common properties:
 
 <table border="1">
 	<thead>
@@ -136,7 +136,7 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 
 ### XHTML minification manager and options
 
-<code title="WebMarkupMin.AspNet4.Common.XhtmlMinificationManager or WebMarkupMin.AspNet5.XhtmlMinificationManager">XhtmlMinificationManager</code> and <code title="WebMarkupMin.AspNet5.XhtmlMinificationOptions">XhtmlMinificationOptions</code> classes have the following common properties:
+<code title="WebMarkupMin.AspNet4.Common.XhtmlMinificationManager or WebMarkupMin.AspNetCore1.XhtmlMinificationManager">XhtmlMinificationManager</code> and <code title="WebMarkupMin.AspNetCore1.XhtmlMinificationOptions">XhtmlMinificationOptions</code> classes have the following common properties:
 
 <table border="1">
 	<thead>
@@ -201,7 +201,7 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 
 ### XML minification manager and options
 
-<code title="WebMarkupMin.AspNet4.Common.XmlMinificationManager or WebMarkupMin.AspNet5.XmlMinificationManager">XmlMinificationManager</code> and <code title="WebMarkupMin.AspNet5.XmlMinificationOptions">XmlMinificationOptions</code> classes have the following common properties:
+<code title="WebMarkupMin.AspNet4.Common.XmlMinificationManager or WebMarkupMin.AspNetCore1.XmlMinificationManager">XmlMinificationManager</code> and <code title="WebMarkupMin.AspNetCore1.XmlMinificationOptions">XmlMinificationOptions</code> classes have the following common properties:
 
 <table border="1">
 	<thead>
@@ -250,6 +250,33 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 	</tbody>
 </table>
 
-## HTTP compression manager
+## HTTP compression manager and options
 
-<code title="WebMarkupMin.AspNet4.Common.HttpCompressionManager or WebMarkupMin.AspNet5.HttpCompressionManager">HttpCompressionManager</code> class is responsible for compression of text content by using GZip or Deflate algorithm. Decision about which algorithm to use depends on the value of `Accept-Encoding` HTTP header, if browser supports both algorithms, then preference is given to Deflate algorithm.
+<code title="WebMarkupMin.AspNet4.Common.HttpCompressionManager or WebMarkupMin.AspNetCore1.HttpCompressionManager">HttpCompressionManager</code> and <code title="WebMarkupMin.AspNetCore1.HttpCompressionOptions">HttpCompressionOptions</code> classes have the following common properties:
+
+<table border="1">
+	<thead>
+		<tr valign="top">
+			<th>Property name</th>
+			<th>Data type</th>
+			<th>Default value</th>
+			<th>Description</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr valign="top">
+			<td><code>CompressorFactories</code></td>
+			<td><code title="System.Collections.Generic.IList&lt;WebMarkupMin.AspNet.Common.Compressors.ICompressorFactory&gt;">IList&lt;ICompressorFactory&gt;</code></td>
+			<td>
+				Instance of <code title="WebMarkupMin.AspNet.Common.Compressors.DeflateCompressorFactory">DeflateCompressorFactory</code> class,<br>
+				Instance of <code title="WebMarkupMin.AspNet.Common.Compressors.GZipCompressorFactory">GZipCompressorFactory</code> class</td>
+			<td>
+				List of HTTP compressor factories. Position of factory instance in the list determines the priority of compression algorithm.
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<code title="WebMarkupMin.AspNet4.Common.HttpCompressionManager or WebMarkupMin.AspNetCore1.HttpCompressionManager">HttpCompressionManager</code> class is responsible for compression of text content by using GZip or Deflate algorithm. Decision about which algorithm to use depends on the value of `Accept-Encoding` HTTP header. If browser supports both algorithms, then preference is given to algorithm, which is higher in the list (value of `CompressorFactories` property).
+
+In principle, you have the possibility to use other compression algorithms (for example, [Brotli](https://en.wikipedia.org/wiki/Brotli)). To do this, you need to write your own implementations of the <code title="WebMarkupMin.AspNet.Common.Compressors.ICompressor">ICompressor</code> and <code title="WebMarkupMin.AspNet.Common.Compressors.ICompressorFactory">ICompressorFactory</code> interfaces. After that add an instance of the implemented factory to top of the list, which is defined in `CompressorFactories` property.
