@@ -130,10 +130,11 @@ namespace WebMarkupMin.Sample.AspNetCore1Full.Mvc1
 		{
 			…
 			// Add WebMarkupMin services.
-			services.AddWebMarkupMin(options => {
-					options.AllowMinificationInDevelopmentEnvironment = true;
-					options.AllowCompressionInDevelopmentEnvironment = true;
-				})
+			services.AddWebMarkupMin(options =>
+			{
+				options.AllowMinificationInDevelopmentEnvironment = true;
+				options.AllowCompressionInDevelopmentEnvironment = true;
+			})
 				.AddHtmlMinification(options =>
 				{
 					options.ExcludedPages = new List<IUrlMatcher>
