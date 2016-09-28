@@ -1,4 +1,4 @@
-Configuration of ASP.NET 4.X extensions are made through special classes: <code title="WebMarkupMin.AspNet4.Common.WebMarkupMinConfiguration">WebMarkupMinConfiguration</code>, <code title="WebMarkupMin.AspNet4.Common.HtmlMinificationManager">HtmlMinificationManager</code>, <code title="WebMarkupMin.AspNet4.Common.XhtmlMinificationManager">XhtmlMinificationManager</code> and <code title="WebMarkupMin.AspNet4.Common.XmlMinificationManager">XmlMinificationManager</code>.
+Configuration of ASP.NET 4.X extensions are made through special classes: <code title="WebMarkupMin.AspNet4.Common.WebMarkupMinConfiguration">WebMarkupMinConfiguration</code>, <code title="WebMarkupMin.AspNet4.Common.HtmlMinificationManager">HtmlMinificationManager</code>, <code title="WebMarkupMin.AspNet4.Common.XhtmlMinificationManager">XhtmlMinificationManager</code>, <code title="WebMarkupMin.AspNet4.Common.XmlMinificationManager">XmlMinificationManager</code> and <code title="WebMarkupMin.AspNet4.Common.HttpCompressionManager">HttpCompressionManager</code>.
 
 ## WebMarkupMin configuration
 
