@@ -115,9 +115,8 @@ using WebMarkupMin.AspNet.Common.Compressors;
 using WebMarkupMin.AspNet.Common.UrlMatchers;
 using WebMarkupMin.AspNetCore1;
 using WebMarkupMin.Core;
-using WebMarkupMin.MsAjax;
+using WebMarkupMin.NUglify;
 …
-using WebMarkupMin.Yui;
 
 namespace WebMarkupMin.Sample.AspNetCore1Full.Mvc1
 {
@@ -148,8 +147,8 @@ namespace WebMarkupMin.Sample.AspNetCore1Full.Mvc1
 					settings.RemoveHttpProtocolFromAttributes = true;
 					settings.RemoveHttpsProtocolFromAttributes = true;
 
-					options.CssMinifierFactory = new MsAjaxCssMinifierFactory();
-					options.JsMinifierFactory = new MsAjaxJsMinifierFactory();
+					options.CssMinifierFactory = new NUglifyCssMinifierFactory();
+					options.JsMinifierFactory = new NUglifyJsMinifierFactory();
 				})
 				.AddXhtmlMinification(options =>
 				{
@@ -164,8 +163,8 @@ namespace WebMarkupMin.Sample.AspNetCore1Full.Mvc1
 					settings.RemoveHttpProtocolFromAttributes = true;
 					settings.RemoveHttpsProtocolFromAttributes = true;
 
-					options.CssMinifierFactory = new YuiCssMinifierFactory();
-					options.JsMinifierFactory = new YuiJsMinifierFactory();
+					options.CssMinifierFactory = new KristensenCssMinifierFactory();
+					options.JsMinifierFactory = new CrockfordJsMinifierFactory();
 				})
 				.AddXmlMinification(options =>
 				{
