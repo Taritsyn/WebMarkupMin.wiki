@@ -181,6 +181,7 @@ And now let's consider in detail properties of the <code title="WebMarkupMin.Cor
 					<li><code>Safe</code>. Safe whitespace minification: removes whitespace characters from top and bottom of HTML document; multiple whitespace characters are replaced by a single space; removes all leading and trailing whitespace characters from DOCTYPE declaration; removes all leading and trailing whitespace characters from outer and inner contents of invisible tags (<code>html</code>, <code>head</code>, <code>body</code>, <code>meta</code>, <code>link</code>, <code>script</code>, etc.); removes unnecessary leading and trailing whitespace characters from outer contents of non-independent tags (<code>li</code>, <code>dt</code>, <code>dd</code>, <code>rb</code>, <code>rtc</code>, <code>rt</code>, <code>rp</code>, <code>option</code>, <code>tr</code>, <code>td</code>, <code>th</code>, etc.).</li>
 					<li><code>Medium</code>. Medium whitespace minification: executes all operations of the safe whitespace minification + removes all leading and trailing whitespace characters from outer and internal contents of block-level tags.</li>
 					<li><code>Aggressive</code>. Aggressive whitespace minification: executes all operations of the medium whitespace minification + removes all leading and trailing whitespace characters from internal contents of inline and inline-block tags.</li>
+				</ul>
 			</td>
 		</tr>
 		<tr valign="top">
@@ -277,14 +278,6 @@ And now let's consider in detail properties of the <code title="WebMarkupMin.Cor
 			</td>
 		</tr>
 		<tr valign="top">
-			<td><code>RemoveEmptyAttributes</code></td>
-			<td><code title="System.Boolean">Boolean</code></td>
-			<td><code>true</code></td>
-			<td>
-				Flag for whether to remove attributes, which have empty value (valid attributes are: <code>class</code>, <code>id</code>, <code>name</code>, <code>style</code>, <code>title</code>, <code>lang</code>, <code>dir</code>, event attributes, <code>action</code> attribute of <code>form</code> tag and <code>value</code> attribute of <code>input</code> tag).
-			</td>
-		</tr>
-		<tr valign="top">
 			<td><code>AttributeQuotesRemovalMode</code></td>
 			<td><code title="WebMarkupMin.Core.HtmlAttributeQuotesRemovalMode">HtmlAttributeQuotesRemovalMode</code> enumeration</td>
 			<td><code>Html5</code></td>
@@ -295,6 +288,14 @@ And now let's consider in detail properties of the <code title="WebMarkupMin.Cor
 					<li><code>Html4</code>. Removes a quotes in accordance with standard HTML 4.X.</li>
 					<li><code>Html5</code>. Removes a quotes in accordance with standard HTML5.</li>
 				</ul>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>RemoveEmptyAttributes</code></td>
+			<td><code title="System.Boolean">Boolean</code></td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to remove attributes, which have empty value (valid attributes are: <code>class</code>, <code>id</code>, <code>name</code>, <code>style</code>, <code>title</code>, <code>lang</code>, <code>dir</code>, event attributes, <code>action</code> attribute of <code>form</code> tag and <code>value</code> attribute of <code>input</code> tag).
 			</td>
 		</tr>
 		<tr valign="top">
@@ -327,6 +328,23 @@ And now let's consider in detail properties of the <code title="WebMarkupMin.Cor
 			<td><code>true</code></td>
 			<td>
 				Flag for whether to remove <code>type="text/css"</code> attributes from <code>style</code> and <code>link</code> tags.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>PreservableAttributeList</code></td>
+			<td><code title="System.String">String</code></td>
+			<td>Empty string</td>
+			<td>
+				Comma-separated list of string representations of attribute expressions, that define what attributes can not be removed (e.g. <code>"form[method=get i], input[type], [xmlns]"</code>).
+				Attribute expressions somewhat similar to the CSS Attribute Selectors. There are six varieties of the attribute expressions:
+				<ul>
+					<li><code>[attributeName]</code></li>
+					<li><code>tagName[attributeName]</code></li>
+					<li><code>[attributeName=attributeValue]</code></li>
+					<li><code>tagName[attributeName=attributeValue]</code></li>
+					<li><code>[attributeName=attributeValue i]</code></li>
+					<li><code>tagName[attributeName=attributeValue i]</code></li>
+				</ul>
 			</td>
 		</tr>
 		<tr valign="top">
