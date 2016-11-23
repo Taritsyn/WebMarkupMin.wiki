@@ -155,7 +155,7 @@ This example is also very similar to analogous example for the HTML Minifier. It
 
 Let's consider in detail properties of the <code title="WebMarkupMin.Core.XmlMinificationSettings">XmlMinificationSettings</code> class:
 
-<table border="1">
+<table border="1" style="font-size: 0.7em">
 	<thead>
 		<tr valign="top">
 			<th>Property name</th>
