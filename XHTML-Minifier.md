@@ -4,7 +4,7 @@ Work with the XHTML Minifier is very similar to working with the HTML Minifier, 
 
 Let's consider in detail properties of the <code title="WebMarkupMin.Core.XhtmlMinificationSettings">XhtmlMinificationSettings</code> class:
 
-<table border="1">
+<table border="1" style="font-size: 0.7em">
 	<thead>
 		<tr valign="top">
 			<th>Property name</th>
@@ -98,6 +98,23 @@ Let's consider in detail properties of the <code title="WebMarkupMin.Core.XhtmlM
 					<li><code>&lt;input <strong>type="text"</strong> &hellip;&gt;</code></li>
 					<li><code>&lt;a id="&hellip;" <strong>name="&hellip;"</strong> &hellip;&gt;</code></li>
 					<li><code>&lt;area <strong>shape="rect"</strong> &hellip;&gt;</code></li>
+				</ul>
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>PreservableAttributeList</code></td>
+			<td><code title="System.String">String</code></td>
+			<td>Empty string</td>
+			<td>
+				Comma-separated list of string representations of attribute expressions, that define what attributes can not be removed (e.g. <code>"form[method=get i], input[type], [xmlns]"</code>).
+				Attribute expressions somewhat similar to the CSS Attribute Selectors. There are six varieties of the attribute expressions:
+				<ul>
+					<li><code>[attributeName]</code></li>
+					<li><code>tagName[attributeName]</code></li>
+					<li><code>[attributeName=attributeValue]</code></li>
+					<li><code>tagName[attributeName=attributeValue]</code></li>
+					<li><code>[attributeName=attributeValue i]</code></li>
+					<li><code>tagName[attributeName=attributeValue i]</code></li>
 				</ul>
 			</td>
 		</tr>
