@@ -4,6 +4,7 @@
 		* [HTML Minifier](/Taritsyn/WebMarkupMin/wiki/HTML-Minifier)
 		* [XHTML Minifier](/Taritsyn/WebMarkupMin/wiki/XHTML-Minifier)
 		* [XML Minifier](/Taritsyn/WebMarkupMin/wiki/XML-Minifier)
+		* [Ignoring fragments of markup](/Taritsyn/WebMarkupMin/wiki/Ignoring-fragments-of-markup)
 	* [Built-in CSS minifiers](/Taritsyn/WebMarkupMin/wiki/Built-in-CSS-minifiers)
 	* [Built-in JS minifiers](/Taritsyn/WebMarkupMin/wiki/Built-in-JS-minifiers)
 	* [Loggers](/Taritsyn/WebMarkupMin/wiki/Loggers)
