@@ -33,6 +33,24 @@ Configuration of ASP.NET 4.X extensions are made through special classes: <code 
 	</tbody>
 </table>
 
+Debug mode is determined based on the value of `debug` attribute of `configuration/system.web/compilation` configuration element from `Web.config` file:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+	…
+	<system.web>
+		…
+		<compilation debug="false" … />
+		…
+	</system.web>
+	…
+</configuration>
+```
+
+By default, in debug mode is not performed a markup minification and HTTP compression.
+To enable these features, you need to set the value equal to `true` to the above configuration properties or switch a web application in release mode.
+
 ## Specificity of configuration
 
 Configuring of WebMarkupMin in many ways resembles configuration of the [Microsoft ASP.NET Web Optimization Framework](http://aspnetoptimization.codeplex.com/).
