@@ -50,7 +50,7 @@ Extensions for ASP.NET 4.X and ASP.NET Core 1.X use different configuration mode
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>
-				Flag for whether to disable the <code>*-Minification-Powered-By</code> HTTP headers  (e.g. <code>X-HTML-Minification-Powered-By: WebMarkupMin</code>)
+				Flag for whether to disable the <code>*-Minification-Powered-By</code> HTTP headers  (e.g. <code>X-HTML-Minification-Powered-By: WebMarkupMin</code>).
 			</td>
 		</tr>
 	</tbody>
@@ -114,7 +114,14 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 				List of URL matchers, which is used to exclude pages from processing by HTML minifier.
 			</td>
 		</tr>
-
+		<tr valign="top">
+			<td><code>GenerateStatistics</code></td>
+			<td><code title="System.Boolean">Boolean</code></td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to allow generate minification statistics (available through the logger).
+			</td>
+		</tr>
 		<tr valign="top">
 			<td><code>CssMinifierFactory</code></td>
 			<td><code title="WebMarkupMin.Core.ICssMinifierFactory">ICssMinifierFactory</code></td>
@@ -178,6 +185,14 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 			<td>Empty list</td>
 			<td>
 				List of URL matchers, which is used to exclude pages from processing by XHTML minifier.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>GenerateStatistics</code></td>
+			<td><code title="System.Boolean">Boolean</code></td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to allow generate minification statistics (available through the logger).
 			</td>
 		</tr>
 		<tr valign="top">
@@ -247,6 +262,14 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 				List of URL matchers, which is used to exclude pages from processing by XML minifier.
 			</td>
 		</tr>
+		<tr valign="top">
+			<td><code>GenerateStatistics</code></td>
+			<td><code title="System.Boolean">Boolean</code></td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to allow generate minification statistics (available through the logger).
+			</td>
+		</tr>
 	</tbody>
 </table>
 
@@ -272,6 +295,15 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 				Instance of <code title="WebMarkupMin.AspNet.Common.Compressors.GZipCompressorFactory">GZipCompressorFactory</code> class</td>
 			<td>
 				List of HTTP compressor factories. Position of factory instance in the list determines the priority of compression algorithm.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>SupportedMediaTypePredicate</code></td>
+			<td><code title="System.Func&lt;string, bool&gt;">Func&lt;string, bool&gt;</code></td>
+			<td><code>null</code></td>
+			<td>
+				The delegate that determines whether the media-type is supported.
+				If the delegate is not specified, then to check the media-type uses a <code>IsTextBasedMediaType</code> method of <code title="WebMarkupMin.AspNet.Common.Helpers.MediaTypeHelpers">MediaTypeHelpers</code> class.
 			</td>
 		</tr>
 	</tbody>
