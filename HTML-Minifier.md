@@ -338,12 +338,12 @@ And now let's consider in detail properties of the <code title="WebMarkupMin.Cor
 				Comma-separated list of string representations of attribute expressions, that define what attributes can not be removed (e.g. <code>"form[method=get i], input[type], [xmlns]"</code>).
 				Attribute expressions somewhat similar to the CSS Attribute Selectors. There are six varieties of the attribute expressions:
 				<ul>
-					<li><code>[attributeName]</code></li>
-					<li><code>tagName[attributeName]</code></li>
-					<li><code>[attributeName=attributeValue]</code></li>
-					<li><code>tagName[attributeName=attributeValue]</code></li>
-					<li><code>[attributeName=attributeValue i]</code></li>
-					<li><code>tagName[attributeName=attributeValue i]</code></li>
+					<li><code>[attrName]</code></li>
+					<li><code>tagName[attrName]</code></li>
+					<li><code>[attrName=attrValue]</code></li>
+					<li><code>tagName[attrName=attrValue]</code></li>
+					<li><code>[attrName=attrValue i]</code></li>
+					<li><code>tagName[attrName=attrValue i]</code></li>
 				</ul>
 			</td>
 		</tr>
