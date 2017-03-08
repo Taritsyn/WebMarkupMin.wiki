@@ -298,7 +298,7 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 			</td>
 		</tr>
 		<tr valign="top">
-			<td><code>SupportedMediaTypePredicate</code></td>
+			<td><code>SupportedMediaType&shy;Predicate</code></td>
 			<td><code title="System.Func&lt;string, bool&gt;">Func&lt;string, bool&gt;</code></td>
 			<td><code>null</code></td>
 			<td>
