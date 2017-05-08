@@ -56,9 +56,9 @@ Extensions for ASP.NET 4.X and ASP.NET Core 1.X use different configuration mode
 	</tbody>
 </table>
 
-## Markup minification managers and options
+## Managers and options
 
-All classes of markup minification managers and options have `IncludedPages` and `ExcludedPages` properties, that allow to include/exclude site pages from processing by corresponding markup minifier. These properties are of type <code title="System.Collections.Generic.IList&lt;WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher&gt;">IList&lt;IUrlMatcher&gt;</code>, and by default contains the empty lists, i.e. by default filtering is disabled.
+All classes of markup minification and compression managers (and their options) have `IncludedPages` and `ExcludedPages` properties, that allow to include/exclude site pages from processing by corresponding markup minifier or compressor. These properties are of type <code title="System.Collections.Generic.IList&lt;WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher&gt;">IList&lt;IUrlMatcher&gt;</code>, and by default contains the empty lists, i.e. by default filtering is disabled.
 
 There are 3 built-in implementations of <code title="WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher">IUrlMatcher</code> interface:
 
@@ -88,6 +88,14 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 			<td>Instance of <code title="WebMarkupMin.Core.HtmlMinificationSettings">HtmlMinification&shy;Settings</code> class</td>
 			<td>
 				HTML minification settings.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>SupportedHttpMethods</code></td>
+			<td><code title="System.Collections.Generic.ISet&lt;string&gt;">ISet&lt;string&gt;</code></td>
+			<td><code>GET</code></td>
+			<td>
+				List of supported HTTP methods.
 			</td>
 		</tr>
 		<tr valign="top">
@@ -164,6 +172,14 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 			</td>
 		</tr>
 		<tr valign="top">
+			<td><code>SupportedHttpMethods</code></td>
+			<td><code title="System.Collections.Generic.ISet&lt;string&gt;">ISet&lt;string&gt;</code></td>
+			<td><code>GET</code></td>
+			<td>
+				List of supported HTTP methods.
+			</td>
+		</tr>
+		<tr valign="top">
 			<td><code>SupportedMediaTypes</code></td>
 			<td><code title="System.Collections.Generic.ISet&lt;string&gt;">ISet&lt;string&gt;</code></td>
 			<td><code>text/html</code>, <code>application/xhtml+xml</code></td>
@@ -237,6 +253,14 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 			</td>
 		</tr>
 		<tr valign="top">
+			<td><code>SupportedHttpMethods</code></td>
+			<td><code title="System.Collections.Generic.ISet&lt;string&gt;">ISet&lt;string&gt;</code></td>
+			<td><code>GET</code></td>
+			<td>
+				List of supported HTTP methods.
+			</td>
+		</tr>
+		<tr valign="top">
 			<td><code>SupportedMediaTypes</code></td>
 			<td><code title="System.Collections.Generic.ISet&lt;string&gt;">ISet&lt;string&gt;</code></td>
 			<td>
@@ -273,7 +297,7 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 	</tbody>
 </table>
 
-## HTTP compression manager and options
+### HTTP compression manager and options
 
 <code title="WebMarkupMin.AspNet4.Common.HttpCompressionManager or WebMarkupMin.AspNetCore1.HttpCompressionManager">HttpCompressionManager</code> and <code title="WebMarkupMin.AspNetCore1.HttpCompressionOptions">HttpCompressionOptions</code> classes have the following common properties:
 
@@ -298,12 +322,36 @@ By default all of the above implementations of <code title="WebMarkupMin.AspNet.
 			</td>
 		</tr>
 		<tr valign="top">
+			<td><code>SupportedHttpMethods</code></td>
+			<td><code title="System.Collections.Generic.ISet&lt;string&gt;">ISet&lt;string&gt;</code></td>
+			<td><code>GET</code></td>
+			<td>
+				List of supported HTTP methods.
+			</td>
+		</tr>
+		<tr valign="top">
 			<td><code>SupportedMediaType&shy;Predicate</code></td>
 			<td><code title="System.Func&lt;string, bool&gt;">Func&lt;string, bool&gt;</code></td>
 			<td><code>null</code></td>
 			<td>
 				The delegate that determines whether the media-type is supported.
 				If the delegate is not specified, then to check the media-type uses a <code>IsTextBasedMediaType</code> method of <code title="WebMarkupMin.AspNet.Common.Helpers.MediaTypeHelpers">MediaTypeHelpers</code> class.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>IncludedPages</code></td>
+			<td><code title="System.Collections.Generic.IList&lt;WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher&gt;">IList&lt;IUrlMatcher&gt;</code></td>
+			<td>Empty list</td>
+			<td>
+				List of URL matchers, which is used to include pages to processing by compressor.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>ExcludedPages</code></td>
+			<td><code title="System.Collections.Generic.IList&lt;WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher&gt;">IList&lt;IUrlMatcher&gt;</code></td>
+			<td>Empty list</td>
+			<td>
+				List of URL matchers, which is used to exclude pages from processing by compressor.
 			</td>
 		</tr>
 	</tbody>
