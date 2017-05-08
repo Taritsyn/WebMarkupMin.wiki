@@ -7,7 +7,7 @@ WebMarkupMin.AspNet4.HttpModules package contains classes of HTTP modules, which
 3. <code title="WebMarkupMin.AspNet4.HttpModules.XmlMinificationModule">XmlMinificationModule</code>. Produces a minification of the response output by using the XML minification manager.
 4. <code title="WebMarkupMin.AspNet4.HttpModules.HttpCompressionModule">HttpCompressionModule</code>. Produces a HTTP compression of the response output with text content type by using the HTTP compression manager.
 
-Listed above HTTP modules a handles only GET requests and responses with status code equals to `200`.
+Listed above HTTP modules a handles only responses with status code equals to `200`.
 
 HTTP modules, that you want to use, you need to register in the `Web.config` file:
 
