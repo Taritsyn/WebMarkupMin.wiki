@@ -26,16 +26,13 @@ namespace WebMarkupMin.Sample.AspNet45.WebForms
 
 ```
 
-To disable the markup minification and HTTP compression during the page postback, you can use the `DisableMinification` and `DisableCompression` page properties:
+To disable the markup minification and HTTP compression for a specific page, you can use the `DisableMinification` and `DisableCompression` page properties:
 
 ```csharp
 protected void Page_PreLoad(object sender, EventArgs e)
 {
-	if (IsPostBack)
-	{
-		DisableMinification = true;
-		DisableCompression = true;
-	}
+	DisableMinification = true;
+	DisableCompression = true;
 }
 
 ```
