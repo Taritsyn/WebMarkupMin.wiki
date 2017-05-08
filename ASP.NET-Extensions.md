@@ -68,6 +68,12 @@ There are 3 built-in implementations of <code title="WebMarkupMin.AspNet.Common.
 
 By default all of the above implementations of <code title="WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher">IUrlMatcher</code> interface during matching is not case-sensitive. To change this behavior you need to pass to constructor of class as the second parameter value equals to `true` (e.g., `new ExactUrlMatcher("/Contact", true)`).
 
+Starting with version 2.4.0, by default, only the `GET` requests are minified and compressed. You can change this behavior by using the `SupportedHttpMethods` property:
+
+```csharp
+….SupportedHttpMethods = new HashSet<string> { "GET", "POST" };
+```
+
 ### HTML minification manager and options
 
 <code title="WebMarkupMin.AspNet4.Common.HtmlMinificationManager or WebMarkupMin.AspNetCore1.HtmlMinificationManager">HtmlMinificationManager</code> and <code title="WebMarkupMin.AspNetCore1.HtmlMinificationOptions">HtmlMinificationOptions</code> classes have the following common properties:
