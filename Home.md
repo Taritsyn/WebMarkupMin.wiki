@@ -1,4 +1,4 @@
-![WebMarkupMin logo](https://raw.githubusercontent.com/Taritsyn/WebMarkupMin/master/logo.png)
+![WebMarkupMin logo](https://raw.githubusercontent.com/Taritsyn/WebMarkupMin/master/images/WebMarkupMin_Logo.png)
 * [Core](/Taritsyn/WebMarkupMin/wiki/WebMarkupMin:-Core)
 	* Markup minifiers
 		* [HTML Minifier](/Taritsyn/WebMarkupMin/wiki/HTML-Minifier)
