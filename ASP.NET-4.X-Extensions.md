@@ -65,7 +65,6 @@ using WebMarkupMin.AspNet.Common.Compressors;
 using WebMarkupMin.AspNet.Common.UrlMatchers;
 using WebMarkupMin.AspNet4.Common;
 using WebMarkupMin.Core;
-using WebMarkupMin.Core.Loggers;
 using WebMarkupMin.MsAjax;
 using WebMarkupMin.Yui;
 
@@ -165,7 +164,6 @@ In ASP.NET Web Pages sites instead of the `App_Start/WebMarkupMinConfig.cs` and 
 @using WebMarkupMin.AspNet.Common.UrlMatchers
 @using WebMarkupMin.AspNet4.Common
 @using WebMarkupMin.Core
-@using WebMarkupMin.Core.Loggers
 @using WebMarkupMin.MsAjax
 @using WebMarkupMin.Yui
 
