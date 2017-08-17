@@ -17,5 +17,6 @@
 		* [MVC](/Taritsyn/WebMarkupMin/wiki/WebMarkupMin:-ASP.NET-4.X-MVC)
 		* [Web Forms](/Taritsyn/WebMarkupMin/wiki/WebMarkupMin:-ASP.NET-4.X-Web-Forms)
 	* [ASP.NET Core 1.X Middleware](/Taritsyn/WebMarkupMin/wiki/WebMarkupMin:-ASP.NET-Core-1.X)
+	* [ASP.NET Core 2.X Middleware](/Taritsyn/WebMarkupMin/wiki/WebMarkupMin:-ASP.NET-Core-2.X)
 * [How to upgrade applications to version 2.X](/Taritsyn/WebMarkupMin/wiki/How-to-upgrade-applications-to-version-2.X)
 * [Additional reading and resources](/Taritsyn/WebMarkupMin/wiki/Additional-reading-and-resources)
