@@ -56,7 +56,7 @@ namespace WebMarkupMin.Sample.ConsoleApplication
 			{
 				IList<MinificationErrorInfo> errors = result.Errors;
 
-				Console.WriteLine("Found {0:N0} error(s):", errors.Count);
+				Console.WriteLine("Found {0} error(s):", errors.Count);
 				Console.WriteLine();
 
 				foreach (var error in errors)
