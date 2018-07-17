@@ -42,7 +42,7 @@ Result of the markup minification and HTTP compression is recommended to cache b
 ```
 <%@ Page Title="Change log" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true"
 	CodeBehind="ChangeLog.aspx.cs" Inherits="WebMarkupMin.Sample.AspNet45.WebForms.ChangeLog" %>
-<%@ OutputCache CacheProfile="CacheCompressedContent5Minutes" VaryByParam="*" %>
+<%@ OutputCache CacheProfile="CacheCompressedContent5Minutes" %>
 … 
 
 ```
