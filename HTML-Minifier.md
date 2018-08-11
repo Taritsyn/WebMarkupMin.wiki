@@ -189,7 +189,7 @@ And now let's consider in detail properties of the <code title="WebMarkupMin.Cor
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
-				Flag for whether to remove all HTML comments, except conditional, noindex, KnockoutJS containerless comments and AngularJS 1.X comment directives.
+				Flag for whether to remove all HTML comments, except conditional, noindex, KnockoutJS containerless comments, AngularJS 1.X comment directives and React DOM component comments.
 			</td>
 		</tr>
 		<tr valign="top">
