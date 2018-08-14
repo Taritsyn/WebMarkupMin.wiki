@@ -16,36 +16,36 @@ using WebMarkupMin.AspNet4.Mvc;
 
 namespace WebMarkupMin.Sample.AspNet4.Mvc4.Controllers
 {
-	public class HomeController : Controller
-	{
-		…
-		[CompressContent]
-		[MinifyHtml]
-		[OutputCache(CacheProfile = "CacheCompressedContent5Minutes")]
-		public ActionResult Index()
-		{
-			…
-		}
+    public class HomeController : Controller
+    {
+        …
+        [CompressContent]
+        [MinifyHtml]
+        [OutputCache(CacheProfile = "CacheCompressedContent5Minutes")]
+        public ActionResult Index()
+        {
+            …
+        }
 
-		…
+        …
 
-		[CompressContent]
-		[MinifyXhtml]
-		[OutputCache(CacheProfile = "CacheCompressedContent5Minutes")]
-		public ActionResult Contact()
-		{
-			…
-		}
+        [CompressContent]
+        [MinifyXhtml]
+        [OutputCache(CacheProfile = "CacheCompressedContent5Minutes")]
+        public ActionResult Contact()
+        {
+            …
+        }
 
-		[CompressContent]
-		[MinifyXml]
-		[OutputCache(CacheProfile = "CacheCompressedContent5Minutes")]
-		public ActionResult Sitemap()
-		{
-			…
-		}
-		…
-	}
+        [CompressContent]
+        [MinifyXml]
+        [OutputCache(CacheProfile = "CacheCompressedContent5Minutes")]
+        public ActionResult Sitemap()
+        {
+            …
+        }
+        …
+    }
 }
 ```
 
@@ -62,14 +62,14 @@ using WebMarkupMin.AspNet4.Mvc;
 
 namespace WebMarkupMin.Sample.AspNet4.Mvc4.Controllers
 {
-	[CompressContent]
-	[MinifyHtml]
-	[MinifyXml]
-	…
-	public class HomeController : Controller
-	{
-		…
-	}
+    [CompressContent]
+    [MinifyHtml]
+    [MinifyXml]
+    …
+    public class HomeController : Controller
+    {
+        …
+    }
 }
 ```
 
@@ -82,16 +82,16 @@ using WebMarkupMin.AspNet4.Mvc;
 
 namespace WebMarkupMin.Sample.AspNet4.Mvc4
 {
-	public class FilterConfig
-	{
-		public static void RegisterGlobalFilters(GlobalFilterCollection filters)
-		{
-			…
-			filters.Add(new CompressContentAttribute());
-			filters.Add(new MinifyHtmlAttribute());
-			filters.Add(new MinifyXmlAttribute());
-			…
-		}
-	}
+    public class FilterConfig
+    {
+        public static void RegisterGlobalFilters(GlobalFilterCollection filters)
+        {
+            …
+            filters.Add(new CompressContentAttribute());
+            filters.Add(new MinifyHtmlAttribute());
+            filters.Add(new MinifyXmlAttribute());
+            …
+        }
+    }
 }
 ```
