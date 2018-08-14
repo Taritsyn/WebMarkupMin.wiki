@@ -18,10 +18,10 @@ using WebMarkupMin.AspNet4.WebForms;
 
 namespace WebMarkupMin.Sample.AspNet45.WebForms
 {
-	public partial class ChangeLog : MinifiedAndCompressedHtmlPage
-	{
-		…
-	}
+    public partial class ChangeLog : MinifiedAndCompressedHtmlPage
+    {
+        …
+    }
 }
 
 ```
@@ -31,8 +31,8 @@ To disable the markup minification and HTTP compression for a specific page, you
 ```csharp
 protected void Page_PreLoad(object sender, EventArgs e)
 {
-	DisableMinification = true;
-	DisableCompression = true;
+    DisableMinification = true;
+    DisableCompression = true;
 }
 
 ```
@@ -41,9 +41,9 @@ Result of the markup minification and HTTP compression is recommended to cache b
 
 ```
 <%@ Page Title="Change log" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true"
-	CodeBehind="ChangeLog.aspx.cs" Inherits="WebMarkupMin.Sample.AspNet45.WebForms.ChangeLog" %>
+    CodeBehind="ChangeLog.aspx.cs" Inherits="WebMarkupMin.Sample.AspNet45.WebForms.ChangeLog" %>
 <%@ OutputCache CacheProfile="CacheCompressedContent5Minutes" %>
-… 
+…
 
 ```
 
@@ -65,10 +65,10 @@ using WebMarkupMin.AspNet4.WebForms;
 
 namespace WebMarkupMin.Sample.AspNet45.WebForms
 {
-	public partial class Site : MinifiedAndCompressedHtmlMasterPage
-	{
-		…
-	}
+    public partial class Site : MinifiedAndCompressedHtmlMasterPage
+    {
+        …
+    }
 }
 ```
 
