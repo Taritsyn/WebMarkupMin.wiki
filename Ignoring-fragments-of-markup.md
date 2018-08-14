@@ -3,10 +3,10 @@ If you have fragments of markup, that you would like to preserve, then wrap them
 ```html
 <!--wmm:ignore-->
 <div class="mermaid">graph TD;
-	A-->B;
-	A-->C;
-	B-->D;
-	C-->D;
+    A-->B;
+    A-->C;
+    B-->D;
+    C-->D;
 </div>
 <!--/wmm:ignore-->
 ```
