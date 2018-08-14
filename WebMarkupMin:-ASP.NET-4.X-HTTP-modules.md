@@ -12,21 +12,44 @@ HTTP modules, that you want to use, you need to register in the `Web.config` fil
 ```xml
 <?xml version="1.0"?>
 <configuration>
-	…
-	<system.webServer>
-		<modules>
-			<add name="HtmlMinificationModule"
-				type="WebMarkupMin.AspNet4.HttpModules.HtmlMinificationModule, WebMarkupMin.AspNet4.HttpModules" />
-			<add name="XhtmlMinificationModule"
-				type="WebMarkupMin.AspNet4.HttpModules.XhtmlMinificationModule, WebMarkupMin.AspNet4.HttpModules" />
-			<add name="XmlMinificationModule"
-				type="WebMarkupMin.AspNet4.HttpModules.XmlMinificationModule, WebMarkupMin.AspNet4.HttpModules" />
-			<add name="HttpCompressionModule"
-				type="WebMarkupMin.AspNet4.HttpModules.HttpCompressionModule, WebMarkupMin.AspNet4.HttpModules" />
-		</modules>
-		…
-	</system.webServer>
-	…
+    …
+    <system.webServer>
+        <modules>
+            <add name="HtmlMinificationModule"
+                type="WebMarkupMin.AspNet4.HttpModules.HtmlMinificationModule, WebMarkupMin.AspNet4.HttpModules" />
+            <add name="XhtmlMinificationModule"
+                type="WebMarkupMin.AspNet4.HttpModules.XhtmlMinificationModule, WebMarkupMin.AspNet4.HttpModules" />
+            <add name="XmlMinificationModule"
+                type="WebMarkupMin.AspNet4.HttpModules.XmlMinificationModule, WebMarkupMin.AspNet4.HttpModules" />
+            <add name="HttpCompressionModule"
+                type="WebMarkupMin.AspNet4.HttpModules.HttpCompressionModule, WebMarkupMin.AspNet4.HttpModules" />
+        </modules>
+        …
+    </system.webServer>
+    …
+</configuration>
+```
+
+To use these HTTP modules in the IIS Classic mode (this also applies to the XSP web server for Mono), they must be declared inside the `/configuration/system.web/httpModules` element:
+
+```xml
+<?xml version="1.0"?>
+<configuration>
+    …
+    <system.web>
+        <httpModules>
+            <add name="HtmlMinificationModule"
+                type="WebMarkupMin.AspNet4.HttpModules.HtmlMinificationModule, WebMarkupMin.AspNet4.HttpModules" />
+            <add name="XhtmlMinificationModule"
+                type="WebMarkupMin.AspNet4.HttpModules.XhtmlMinificationModule, WebMarkupMin.AspNet4.HttpModules" />
+            <add name="XmlMinificationModule"
+                type="WebMarkupMin.AspNet4.HttpModules.XmlMinificationModule, WebMarkupMin.AspNet4.HttpModules" />
+            <add name="HttpCompressionModule"
+                type="WebMarkupMin.AspNet4.HttpModules.HttpCompressionModule, WebMarkupMin.AspNet4.HttpModules" />
+        </httpModules>
+        …
+    </system.web>
+    …
 </configuration>
 ```
 
