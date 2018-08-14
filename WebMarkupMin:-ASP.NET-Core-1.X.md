@@ -90,7 +90,7 @@ namespace WebMarkupMin.Sample.AspNetCore1Full.Mvc1
 
 In the `ConfigureServices` method of `Startup` class is performed setup of the dependency injection. Using the <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServiceCollectionExtensions.AddWebMarkupMin">AddWebMarkupMin</code> extension method and its child methods (<code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddHtmlMinification">AddHtmlMinification</code>, <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddXmlMinification">AddXmlMinification</code> and <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddHttpCompression">AddHttpCompression</code>) we add WebMarkupMin services to the services container:
 
- 1. <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServiceCollectionExtensions.AddWebMarkupMin">AddWebMarkupMin</code> method adds a following services in the form of singletons: <code title="WebMarkupMin.Core.Loggers.ThrowExceptionLogger">ThrowExceptionLogger</code> (implementation of <code title="WebMarkupMin.Core.Loggers.ILogger">ILogger</code> interface), <code title="WebMarkupMin.Core.KristensenCssMinifierFactory">KristensenCssMinifierFactory</code> (implementation of <code title="WebMarkupMin.Core.ICssMinifierFactory">ICssMinifierFactory</code> interface) and <code title="WebMarkupMin.Core.CrockfordJsMinifierFactory">CrockfordJsMinifierFactory</code> (implementation of <code title="WebMarkupMin.Core.IJsMinifierFactory">IJsMinifierFactory</code> interface).
+ 1. <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServiceCollectionExtensions.AddWebMarkupMin">AddWebMarkupMin</code> method adds a following services in the form of singletons: <code title="WebMarkupMin.Core.Loggers.NullLogger">NullLogger</code> (implementation of <code title="WebMarkupMin.Core.Loggers.ILogger">ILogger</code> interface), <code title="WebMarkupMin.Core.KristensenCssMinifierFactory">KristensenCssMinifierFactory</code> (implementation of <code title="WebMarkupMin.Core.ICssMinifierFactory">ICssMinifierFactory</code> interface) and <code title="WebMarkupMin.Core.CrockfordJsMinifierFactory">CrockfordJsMinifierFactory</code> (implementation of <code title="WebMarkupMin.Core.IJsMinifierFactory">IJsMinifierFactory</code> interface).
  2. <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddHtmlMinification">AddHtmlMinification</code> method adds a <code title="WebMarkupMin.AspNetCore1.HtmlMinificationManager">HtmlMinificationManager</code> (implementation of <code title="WebMarkupMin.AspNet.Common.IHtmlMinificationManager">IHtmlMinificationManager</code> interface) service in the form of singleton. Also there is a similar method – <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddXhtmlMinification">AddXhtmlMinification</code>, which registers <code title="WebMarkupMin.AspNetCore1.XhtmlMinificationManager">XhtmlMinificationManager</code> class as an implementation of <code title="WebMarkupMin.AspNet.Common.IXhtmlMinificationManager">IXhtmlMinificationManager</code> interface.
  3. <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddXmlMinification">AddXmlMinification</code> method adds a <code title="WebMarkupMin.AspNetCore1.XmlMinificationManager">XmlMinificationManager</code> (implementation of <code title="WebMarkupMin.AspNet.Common.IXmlMinificationManager">IXmlMinificationManager</code> interface) service in the form of singleton.
  4. <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddHttpCompression">AddHttpCompression</code> method adds a <code title="WebMarkupMin.AspNetCore1.HttpCompressionManager">HttpCompressionManager</code> (implementation of <code title="WebMarkupMin.AspNet.Common.IHttpCompressionManager">IHttpCompressionManager</code> interface) service in the form of singleton.
@@ -112,6 +112,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
+using WebMarkupMin.AspNet.Brotli;
 using WebMarkupMin.AspNet.Common.Compressors;
 using WebMarkupMin.AspNet.Common.UrlMatchers;
 using WebMarkupMin.AspNetCore1;
@@ -176,6 +177,10 @@ namespace WebMarkupMin.Sample.AspNetCore1Full.Mvc1
                 {
                     options.CompressorFactories = new List<ICompressorFactory>
                     {
+                        new BrotliCompressorFactory(new BrotliCompressionSettings
+                        {
+                            Level = 1
+                        }),
                         new DeflateCompressorFactory(new DeflateCompressionSettings
                         {
                             Level = CompressionLevel.Fastest
