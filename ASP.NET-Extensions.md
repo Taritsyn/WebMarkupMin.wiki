@@ -321,8 +321,9 @@ Starting with version 2.4.0, by default, only the `GET` requests are minified an
 			<td><code>CompressorFactories</code></td>
 			<td><code title="System.Collections.Generic.IList&lt;WebMarkupMin.AspNet.Common.Compressors.ICompressorFactory&gt;">IList&lt;ICompressorFactory&gt;</code></td>
 			<td>
-				Instance of <code title="WebMarkupMin.AspNet.Common.Compressors.DeflateCompressorFactory">DeflateCompressorFactory</code> class,<br>
-				Instance of <code title="WebMarkupMin.AspNet.Common.Compressors.GZipCompressorFactory">GZipCompressorFactory</code> class</td>
+				Instance of <code title="WebMarkupMin.AspNet.Common.Compressors.GZipCompressorFactory">GZipCompressorFactory</code> class,<br>
+				Instance of <code title="WebMarkupMin.AspNet.Common.Compressors.DeflateCompressorFactory">DeflateCompressorFactory</code> class
+			</td>
 			<td>
 				List of HTTP compressor factories. Position of factory instance in the list determines the priority of compression algorithm.
 			</td>
