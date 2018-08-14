@@ -60,6 +60,7 @@ In ASP.NET MVC and Web Forms applications configuring of WebMarkupMin maked in `
 ```csharp
 using System.Collections.Generic;
 
+using WebMarkupMin.AspNet.Brotli;
 using WebMarkupMin.AspNet.Common;
 using WebMarkupMin.AspNet.Common.Compressors;
 using WebMarkupMin.AspNet.Common.UrlMatchers;
@@ -121,6 +122,7 @@ namespace WebMarkupMin.Sample.AspNet4.Mvc4
                 HttpCompressionManager.Current;
             httpCompressionManager.CompressorFactories = new List<ICompressorFactory>
             {
+                new BrotliCompressorFactory(),
                 new DeflateCompressorFactory(),
                 new GZipCompressorFactory()
             };
@@ -159,6 +161,7 @@ In ASP.NET Web Pages sites instead of the `App_Start/WebMarkupMinConfig.cs` and 
 …
 @using System.Collections.Generic
 
+@using WebMarkupMin.AspNet.Brotli
 @using WebMarkupMin.AspNet.Common
 @using WebMarkupMin.AspNet.Common.Compressors
 @using WebMarkupMin.AspNet.Common.UrlMatchers
@@ -216,6 +219,7 @@ In ASP.NET Web Pages sites instead of the `App_Start/WebMarkupMinConfig.cs` and 
         HttpCompressionManager.Current;
     httpCompressionManager.CompressorFactories = new List<ICompressorFactory>
     {
+        new BrotliCompressorFactory(),
         new DeflateCompressorFactory(),
         new GZipCompressorFactory()
     };
