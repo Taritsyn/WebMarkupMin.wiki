@@ -38,13 +38,13 @@ Debug mode is determined based on the value of `debug` attribute of `configurati
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
-	…
-	<system.web>
-		…
-		<compilation debug="false" … />
-		…
-	</system.web>
-	…
+    …
+    <system.web>
+        …
+        <compilation debug="false" … />
+        …
+    </system.web>
+    …
 </configuration>
 ```
 
@@ -70,62 +70,62 @@ using WebMarkupMin.Yui;
 
 namespace WebMarkupMin.Sample.AspNet4.Mvc4
 {
-	public class WebMarkupMinConfig
-	{
-		public static void Configure(WebMarkupMinConfiguration configuration)
-		{
-			configuration.AllowMinificationInDebugMode = true;
-			configuration.AllowCompressionInDebugMode = true;
+    public class WebMarkupMinConfig
+    {
+        public static void Configure(WebMarkupMinConfiguration configuration)
+        {
+            configuration.AllowMinificationInDebugMode = true;
+            configuration.AllowCompressionInDebugMode = true;
 
-			IHtmlMinificationManager htmlMinificationManager = 
-				HtmlMinificationManager.Current;
-			htmlMinificationManager.ExcludedPages = new List<IUrlMatcher>
-			{
-				new WildcardUrlMatcher("/minifiers/x*ml-minifier"),
-				new ExactUrlMatcher("/contact")
-			};
-			HtmlMinificationSettings htmlMinificationSettings =
-				htmlMinificationManager.MinificationSettings;
-			htmlMinificationSettings.RemoveRedundantAttributes = true;
-			htmlMinificationSettings.RemoveHttpProtocolFromAttributes = true;
-			htmlMinificationSettings.RemoveHttpsProtocolFromAttributes = true;
-			htmlMinificationManager.CssMinifierFactory =
-				new MsAjaxCssMinifierFactory();
-			htmlMinificationManager.JsMinifierFactory =
-				new MsAjaxJsMinifierFactory();
+            IHtmlMinificationManager htmlMinificationManager = 
+                HtmlMinificationManager.Current;
+            htmlMinificationManager.ExcludedPages = new List<IUrlMatcher>
+            {
+                new WildcardUrlMatcher("/minifiers/x*ml-minifier"),
+                new ExactUrlMatcher("/contact")
+            };
+            HtmlMinificationSettings htmlMinificationSettings =
+                htmlMinificationManager.MinificationSettings;
+            htmlMinificationSettings.RemoveRedundantAttributes = true;
+            htmlMinificationSettings.RemoveHttpProtocolFromAttributes = true;
+            htmlMinificationSettings.RemoveHttpsProtocolFromAttributes = true;
+            htmlMinificationManager.CssMinifierFactory =
+                new MsAjaxCssMinifierFactory();
+            htmlMinificationManager.JsMinifierFactory =
+                new MsAjaxJsMinifierFactory();
 
-			IXhtmlMinificationManager xhtmlMinificationManager = 
-				XhtmlMinificationManager.Current;
-			xhtmlMinificationManager.IncludedPages = new List<IUrlMatcher>
-			{
-				new WildcardUrlMatcher("/minifiers/x*ml-minifier"),
-				new ExactUrlMatcher("/contact")
-			};
-			XhtmlMinificationSettings xhtmlMinificationSettings = 
-				xhtmlMinificationManager.MinificationSettings;
-			xhtmlMinificationSettings.RemoveRedundantAttributes = true;
-			xhtmlMinificationSettings.RemoveHttpProtocolFromAttributes = true;
-			xhtmlMinificationSettings.RemoveHttpsProtocolFromAttributes = true;
-			xhtmlMinificationManager.CssMinifierFactory =
-				new YuiCssMinifierFactory();
-			xhtmlMinificationManager.JsMinifierFactory =
-				new YuiJsMinifierFactory();
+            IXhtmlMinificationManager xhtmlMinificationManager = 
+                XhtmlMinificationManager.Current;
+            xhtmlMinificationManager.IncludedPages = new List<IUrlMatcher>
+            {
+                new WildcardUrlMatcher("/minifiers/x*ml-minifier"),
+                new ExactUrlMatcher("/contact")
+            };
+            XhtmlMinificationSettings xhtmlMinificationSettings = 
+                xhtmlMinificationManager.MinificationSettings;
+            xhtmlMinificationSettings.RemoveRedundantAttributes = true;
+            xhtmlMinificationSettings.RemoveHttpProtocolFromAttributes = true;
+            xhtmlMinificationSettings.RemoveHttpsProtocolFromAttributes = true;
+            xhtmlMinificationManager.CssMinifierFactory =
+                new YuiCssMinifierFactory();
+            xhtmlMinificationManager.JsMinifierFactory =
+                new YuiJsMinifierFactory();
 
-			IXmlMinificationManager xmlMinificationManager = 
-				XmlMinificationManager.Current;
-			XmlMinificationSettings xmlMinificationSettings =
-				xmlMinificationManager.MinificationSettings;
-			xmlMinificationSettings.CollapseTagsWithoutContent = true;
+            IXmlMinificationManager xmlMinificationManager = 
+                XmlMinificationManager.Current;
+            XmlMinificationSettings xmlMinificationSettings =
+                xmlMinificationManager.MinificationSettings;
+            xmlMinificationSettings.CollapseTagsWithoutContent = true;
 
-			IHttpCompressionManager httpCompressionManager =
-				HttpCompressionManager.Current;
-			httpCompressionManager.CompressorFactories = new List<ICompressorFactory>
-			{
-				new DeflateCompressorFactory(),
-				new GZipCompressorFactory()
-			};
-		}
-	}
+            IHttpCompressionManager httpCompressionManager =
+                HttpCompressionManager.Current;
+            httpCompressionManager.CompressorFactories = new List<ICompressorFactory>
+            {
+                new DeflateCompressorFactory(),
+                new GZipCompressorFactory()
+            };
+        }
+    }
 }
 ```
 
@@ -140,16 +140,16 @@ using WebMarkupMin.AspNet4.Common;
 
 namespace WebMarkupMin.Sample.AspNet4.Mvc4
 {
-	public class MvcApplication : HttpApplication
-	{
-		protected void Application_Start()
-		{
-			…
-			RouteConfig.RegisterRoutes(RouteTable.Routes);
-			WebMarkupMinConfig.Configure(WebMarkupMinConfiguration.Instance);
-			…
-		}
-	}
+    public class MvcApplication : HttpApplication
+    {
+        protected void Application_Start()
+        {
+            …
+            RouteConfig.RegisterRoutes(RouteTable.Routes);
+            WebMarkupMinConfig.Configure(WebMarkupMinConfiguration.Instance);
+            …
+        }
+    }
 }
 ```
 
@@ -168,58 +168,58 @@ In ASP.NET Web Pages sites instead of the `App_Start/WebMarkupMinConfig.cs` and 
 @using WebMarkupMin.Yui
 
 @{
-	…
-	WebMarkupMinConfiguration configuration =
-		WebMarkupMinConfiguration.Instance;
-	configuration.AllowMinificationInDebugMode = true;
-	configuration.AllowCompressionInDebugMode = true;
+    …
+    WebMarkupMinConfiguration configuration =
+        WebMarkupMinConfiguration.Instance;
+    configuration.AllowMinificationInDebugMode = true;
+    configuration.AllowCompressionInDebugMode = true;
 
-	IHtmlMinificationManager htmlMinificationManager = 
-		HtmlMinificationManager.Current;
-	htmlMinificationManager.ExcludedPages = new List<IUrlMatcher>
-	{
-		new ExactUrlMatcher("/Contact")
-	};
-	HtmlMinificationSettings htmlMinificationSettings = 
-		htmlMinificationManager.MinificationSettings;
-	htmlMinificationSettings.RemoveRedundantAttributes = true;
-	htmlMinificationSettings.RemoveHttpProtocolFromAttributes = true;
-	htmlMinificationSettings.RemoveHttpsProtocolFromAttributes = true;
-	htmlMinificationManager.CssMinifierFactory =
-		new MsAjaxCssMinifierFactory();
-	htmlMinificationManager.JsMinifierFactory =
-		new MsAjaxJsMinifierFactory();
+    IHtmlMinificationManager htmlMinificationManager = 
+        HtmlMinificationManager.Current;
+    htmlMinificationManager.ExcludedPages = new List<IUrlMatcher>
+    {
+        new ExactUrlMatcher("/Contact")
+    };
+    HtmlMinificationSettings htmlMinificationSettings = 
+        htmlMinificationManager.MinificationSettings;
+    htmlMinificationSettings.RemoveRedundantAttributes = true;
+    htmlMinificationSettings.RemoveHttpProtocolFromAttributes = true;
+    htmlMinificationSettings.RemoveHttpsProtocolFromAttributes = true;
+    htmlMinificationManager.CssMinifierFactory =
+        new MsAjaxCssMinifierFactory();
+    htmlMinificationManager.JsMinifierFactory =
+        new MsAjaxJsMinifierFactory();
 
-	IXhtmlMinificationManager xhtmlMinificationManager = 
-		XhtmlMinificationManager.Current;
-	xhtmlMinificationManager.IncludedPages = new List<IUrlMatcher>
-	{
-		new ExactUrlMatcher("/Contact")
-	};
-	XhtmlMinificationSettings xhtmlMinificationSettings =
-		xhtmlMinificationManager.MinificationSettings;
-	xhtmlMinificationSettings.RemoveRedundantAttributes = true;
-	xhtmlMinificationSettings.RemoveHttpProtocolFromAttributes = true;
-	xhtmlMinificationSettings.RemoveHttpsProtocolFromAttributes = true;
-	xhtmlMinificationManager.CssMinifierFactory =
-		new YuiCssMinifierFactory();
-	xhtmlMinificationManager.JsMinifierFactory =
-		new YuiJsMinifierFactory();
+    IXhtmlMinificationManager xhtmlMinificationManager = 
+        XhtmlMinificationManager.Current;
+    xhtmlMinificationManager.IncludedPages = new List<IUrlMatcher>
+    {
+        new ExactUrlMatcher("/Contact")
+    };
+    XhtmlMinificationSettings xhtmlMinificationSettings =
+        xhtmlMinificationManager.MinificationSettings;
+    xhtmlMinificationSettings.RemoveRedundantAttributes = true;
+    xhtmlMinificationSettings.RemoveHttpProtocolFromAttributes = true;
+    xhtmlMinificationSettings.RemoveHttpsProtocolFromAttributes = true;
+    xhtmlMinificationManager.CssMinifierFactory =
+        new YuiCssMinifierFactory();
+    xhtmlMinificationManager.JsMinifierFactory =
+        new YuiJsMinifierFactory();
 
-	IXmlMinificationManager xmlMinificationManager =
-		XmlMinificationManager.Current;
-	XmlMinificationSettings xmlMinificationSettings = 
-		xmlMinificationManager.MinificationSettings;
-	xmlMinificationSettings.CollapseTagsWithoutContent = true;
+    IXmlMinificationManager xmlMinificationManager =
+        XmlMinificationManager.Current;
+    XmlMinificationSettings xmlMinificationSettings = 
+        xmlMinificationManager.MinificationSettings;
+    xmlMinificationSettings.CollapseTagsWithoutContent = true;
 
-	IHttpCompressionManager httpCompressionManager =
-		HttpCompressionManager.Current;
-	httpCompressionManager.CompressorFactories = new List<ICompressorFactory>
-	{
-		new DeflateCompressorFactory(),
-		new GZipCompressorFactory()
-	};
-	…
+    IHttpCompressionManager httpCompressionManager =
+        HttpCompressionManager.Current;
+    httpCompressionManager.CompressorFactories = new List<ICompressorFactory>
+    {
+        new DeflateCompressorFactory(),
+        new GZipCompressorFactory()
+    };
+    …
 }
 ```
 
