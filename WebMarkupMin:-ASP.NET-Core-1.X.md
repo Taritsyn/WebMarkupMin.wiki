@@ -51,40 +51,40 @@ using WebMarkupMin.AspNetCore1;
 
 namespace WebMarkupMin.Sample.AspNetCore1Full.Mvc1
 {
-	public class Startup
-	{
-		…
-		// This method gets called by the runtime.
-		// Use this method to add services to the container.
-		public void ConfigureServices(IServiceCollection services)
-		{
-			…
-			// Add WebMarkupMin services.
-			services.AddWebMarkupMin()
-				.AddHtmlMinification()
-				.AddXmlMinification()
-				.AddHttpCompression()
-				;
+    public class Startup
+    {
+        …
+        // This method gets called by the runtime.
+        // Use this method to add services to the container.
+        public void ConfigureServices(IServiceCollection services)
+        {
+            …
+            // Add WebMarkupMin services.
+            services.AddWebMarkupMin()
+                .AddHtmlMinification()
+                .AddXmlMinification()
+                .AddHttpCompression()
+                ;
 
-			// Add framework services.
-			services.AddMvc();
-			…
-		}
+            // Add framework services.
+            services.AddMvc();
+            …
+        }
 
-		// This method gets called by the runtime.
-		// Use this method to configure the HTTP request pipeline.
-		public void Configure(IApplicationBuilder app, IHostingEnvironment env,
-			ILoggerFactory loggerFactory)
-		{
-			…
-			app.UseWebMarkupMin();
+        // This method gets called by the runtime.
+        // Use this method to configure the HTTP request pipeline.
+        public void Configure(IApplicationBuilder app, IHostingEnvironment env,
+            ILoggerFactory loggerFactory)
+        {
+            …
+            app.UseWebMarkupMin();
 
-			app.UseMvc(routes =>
-			{
-				…
-			});
-		}
-	}
+            app.UseMvc(routes =>
+            {
+                …
+            });
+        }
+    }
 }
 ```
 
@@ -121,76 +121,76 @@ using WebMarkupMin.NUglify;
 
 namespace WebMarkupMin.Sample.AspNetCore1Full.Mvc1
 {
-	public class Startup
-	{
-		…
-		// This method gets called by the runtime.
-		// Use this method to add services to the container.
-		public void ConfigureServices(IServiceCollection services)
-		{
-			…
-			// Add WebMarkupMin services.
-			services.AddWebMarkupMin(options =>
-			{
-				options.AllowMinificationInDevelopmentEnvironment = true;
-				options.AllowCompressionInDevelopmentEnvironment = true;
-			})
-				.AddHtmlMinification(options =>
-				{
-					options.ExcludedPages = new List<IUrlMatcher>
-					{
-						new WildcardUrlMatcher("/minifiers/x*ml-minifier"),
-						new ExactUrlMatcher("/contact")
-					};
+    public class Startup
+    {
+        …
+        // This method gets called by the runtime.
+        // Use this method to add services to the container.
+        public void ConfigureServices(IServiceCollection services)
+        {
+            …
+            // Add WebMarkupMin services.
+            services.AddWebMarkupMin(options =>
+            {
+                options.AllowMinificationInDevelopmentEnvironment = true;
+                options.AllowCompressionInDevelopmentEnvironment = true;
+            })
+                .AddHtmlMinification(options =>
+                {
+                    options.ExcludedPages = new List<IUrlMatcher>
+                    {
+                        new WildcardUrlMatcher("/minifiers/x*ml-minifier"),
+                        new ExactUrlMatcher("/contact")
+                    };
 
-					HtmlMinificationSettings settings = options.MinificationSettings;
-					settings.RemoveRedundantAttributes = true;
-					settings.RemoveHttpProtocolFromAttributes = true;
-					settings.RemoveHttpsProtocolFromAttributes = true;
+                    HtmlMinificationSettings settings = options.MinificationSettings;
+                    settings.RemoveRedundantAttributes = true;
+                    settings.RemoveHttpProtocolFromAttributes = true;
+                    settings.RemoveHttpsProtocolFromAttributes = true;
 
-					options.CssMinifierFactory = new NUglifyCssMinifierFactory();
-					options.JsMinifierFactory = new NUglifyJsMinifierFactory();
-				})
-				.AddXhtmlMinification(options =>
-				{
-					options.IncludedPages = new List<IUrlMatcher>
-					{
-						new WildcardUrlMatcher("/minifiers/x*ml-minifier"),
-						new ExactUrlMatcher("/contact")
-					};
+                    options.CssMinifierFactory = new NUglifyCssMinifierFactory();
+                    options.JsMinifierFactory = new NUglifyJsMinifierFactory();
+                })
+                .AddXhtmlMinification(options =>
+                {
+                    options.IncludedPages = new List<IUrlMatcher>
+                    {
+                        new WildcardUrlMatcher("/minifiers/x*ml-minifier"),
+                        new ExactUrlMatcher("/contact")
+                    };
 
-					XhtmlMinificationSettings settings = options.MinificationSettings;
-					settings.RemoveRedundantAttributes = true;
-					settings.RemoveHttpProtocolFromAttributes = true;
-					settings.RemoveHttpsProtocolFromAttributes = true;
+                    XhtmlMinificationSettings settings = options.MinificationSettings;
+                    settings.RemoveRedundantAttributes = true;
+                    settings.RemoveHttpProtocolFromAttributes = true;
+                    settings.RemoveHttpsProtocolFromAttributes = true;
 
-					options.CssMinifierFactory = new KristensenCssMinifierFactory();
-					options.JsMinifierFactory = new CrockfordJsMinifierFactory();
-				})
-				.AddXmlMinification(options =>
-				{
-					XmlMinificationSettings settings = options.MinificationSettings;
-					settings.CollapseTagsWithoutContent = true;
-				})
-				.AddHttpCompression(options =>
-				{
-					options.CompressorFactories = new List<ICompressorFactory>
-					{
-						new DeflateCompressorFactory(new DeflateCompressionSettings
-						{
-							Level = CompressionLevel.Fastest
-						}),
-						new GZipCompressorFactory(new GZipCompressionSettings
-						{
-							Level = CompressionLevel.Fastest
-						})
-					};
-				})
-				;
-			…
-		}
-		…
-	}
+                    options.CssMinifierFactory = new KristensenCssMinifierFactory();
+                    options.JsMinifierFactory = new CrockfordJsMinifierFactory();
+                })
+                .AddXmlMinification(options =>
+                {
+                    XmlMinificationSettings settings = options.MinificationSettings;
+                    settings.CollapseTagsWithoutContent = true;
+                })
+                .AddHttpCompression(options =>
+                {
+                    options.CompressorFactories = new List<ICompressorFactory>
+                    {
+                        new DeflateCompressorFactory(new DeflateCompressionSettings
+                        {
+                            Level = CompressionLevel.Fastest
+                        }),
+                        new GZipCompressorFactory(new GZipCompressionSettings
+                        {
+                            Level = CompressionLevel.Fastest
+                        })
+                    };
+                })
+                ;
+            …
+        }
+        …
+    }
 }
 ```
 
