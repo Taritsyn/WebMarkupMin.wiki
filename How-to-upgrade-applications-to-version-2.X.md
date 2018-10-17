@@ -1,6 +1,6 @@
 In order to install the packages of WebMarkupMin version 2.X you need to upgrade the  NuGet Package Manager to version 2.8.6 or higher.
 
-If you develop ASP.NET Core 1.X application, then you need to start from scratch. About how to do this read in [“ASP.NET Extensions”](/Taritsyn/WebMarkupMin/wiki/ASP.NET-Extensions) and [“WebMarkupMin: ASP.NET Core 1.X”](/Taritsyn/WebMarkupMin/wiki/ASP.NET-Core-1.X) sections of the documentation.
+If you develop ASP.NET Core 1.X application, then you need to start from scratch. About how to do this read in [“ASP.NET Extensions”](/Taritsyn/WebMarkupMin/wiki/ASP.NET-Extensions) and [“ASP.NET Core 1.X”](/Taritsyn/WebMarkupMin/wiki/ASP.NET-Core-1.X) sections of the documentation.
 
 The main breaking change of WebMarkupMin version 2.X was refusal from the usage `Web.config` and `App.config` files for configuring of the core and other modules. Now during configuration instead of the declarative approach (using the configuration file) is used in the imperative approach (using the program code).
 
@@ -63,7 +63,7 @@ To upgrade an application, that uses HTTP modules from the [WebMarkupMin.Web](ht
  3. Upgrade a remaining old WebMarkupMin packages to version 2.X.
  4. In `Web.config` file must be replaced: `WebMarkupMin.Web.HttpModules` namespace by `WebMarkupMin.AspNet4.HttpModules`, `WebMarkupMin.Web` assembly name by `WebMarkupMin.AspNet4.HttpModules` and `CompressionModule` class name by `HttpCompressionModule`.
 
-More information about the WebMarkupMin.AspNet4.HttpModules package you can read in [“WebMarkupMin: ASP.NET 4.X HTTP modules”](/Taritsyn/WebMarkupMin/wiki/ASP.NET-4.X-HTTP-modules) section of the documentation.
+More information about the WebMarkupMin.AspNet4.HttpModules package you can read in [“ASP.NET 4.X HTTP modules”](/Taritsyn/WebMarkupMin/wiki/ASP.NET-4.X-HTTP-modules) section of the documentation.
 
 ### MVC
 
@@ -74,7 +74,7 @@ To upgrade an ASP.NET MVC application, that uses the action filters from the [We
  3. Upgrade a remaining old WebMarkupMin packages to version 2.X.
  4. In application code need to replace all usings of `WebMarkupMin.Mvc.ActionFilters` namespace to `WebMarkupMin.AspNet4.Mvc`.
 
-More information about the WebMarkupMin.AspNet4.Mvc package you can read in [“WebMarkupMin: ASP.NET 4.X MVC”](/Taritsyn/WebMarkupMin/wiki/ASP.NET-4.X-MVC) section of the documentation.
+More information about the WebMarkupMin.AspNet4.Mvc package you can read in [“ASP.NET 4.X MVC”](/Taritsyn/WebMarkupMin/wiki/ASP.NET-4.X-MVC) section of the documentation.
 
 ### Web Forms
 
@@ -85,4 +85,4 @@ To upgrade an ASP.NET Web Forms application, that uses the Web Forms page and ma
  3. Upgrade a remaining old WebMarkupMin packages to version 2.X.
  4. In application code need to replace all usings of `WebMarkupMin.WebForms.Pages` and `WebMarkupMin.WebForms.MasterPages` namespaces by `WebMarkupMin.AspNet4.WebForms` namespace.
 
-More information about the WebMarkupMin.AspNet4.WebForms package you can read in [“WebMarkupMin: ASP.NET 4.X Web Forms”](/Taritsyn/WebMarkupMin/wiki/ASP.NET-4.X-Web-Forms) section of the documentation.
+More information about the WebMarkupMin.AspNet4.WebForms package you can read in [“ASP.NET 4.X Web Forms”](/Taritsyn/WebMarkupMin/wiki/ASP.NET-4.X-Web-Forms) section of the documentation.
