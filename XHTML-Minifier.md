@@ -175,6 +175,14 @@ Let's consider in detail properties of the <code title="WebMarkupMin.Core.XhtmlM
 			</td>
 		</tr>
 		<tr valign="top">
+			<td><code>MinifyEmbeddedJsonData</code></td>
+			<td><code title="System.Boolean">Boolean</code></td>
+			<td><code>true</code></td>
+			<td>
+				Flag for whether to minify JSON data in <code>script</code> tags with <code>application/json</code> and <code>application/ld+json</code> types.
+			</td>
+		</tr>
+		<tr valign="top">
 			<td><code>ProcessableScriptTypeList</code></td>
 			<td><code title="System.String">String</code></td>
 			<td>Empty string</td>
