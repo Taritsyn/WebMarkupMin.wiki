@@ -217,6 +217,14 @@ And now let's consider in detail properties of the <code title="WebMarkupMin.Cor
 			</td>
 		</tr>
 		<tr valign="top">
+			<td><code>CustomShortDoctype</code></td>
+			<td><code title="System.String">String</code></td>
+			<td>Empty string</td>
+			<td>
+				Custom short DOCTYPE (e.g. <code>&lt;!DOCTYPE HTML&gt;</code>, <code>&lt;!doctype html&gt;</code>, or <code>&lt;!doctypehtml&gt;</code>).
+			</td>
+		</tr>
+		<tr valign="top">
 			<td><code>PreserveCase</code></td>
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
