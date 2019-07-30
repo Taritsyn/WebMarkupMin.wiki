@@ -32,6 +32,14 @@ WebMarkupMin.AspNetCore1 package contains one ASP.NET Core 1.X Middleware - <cod
 				Flag for whether to allow HTTP compression of content if the current hosting environment name is <code>Development</code>.
 			</td>
 		</tr>
+		<tr valign="top">
+			<td><code>DefaultEncoding</code></td>
+			<td><code title="System.Text.Encoding">Encoding</code></td>
+			<td><code>Encoding.Default</code></td>
+			<td>
+				Default encoding that will be used if the content encoding could not be determined for the current HTTP response.
+			</td>
+		</tr>
 	</tbody>
 </table>
 
