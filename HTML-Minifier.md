@@ -303,7 +303,7 @@ And now let's consider in detail properties of the <code title="WebMarkupMin.Cor
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
 			<td>
-				Flag for whether to remove attributes, which have empty value (valid attributes are: <code>class</code>, <code>id</code>, <code>name</code>, <code>style</code>, <code>title</code>, <code>lang</code>, <code>dir</code>, event attributes, <code>action</code> attribute of <code>form</code> tag and <code>value</code> attribute of <code>input</code> tag).
+				Flag for whether to remove attributes, which have empty value (valid attributes are: <code>class</code>, <code>id</code>, <code>name</code>, <code>style</code>, <code>title</code>, <code>lang</code>, event attributes, <code>action</code> attribute of <code>form</code> tag and <code>value</code> attribute of <code>input</code> tag).
 			</td>
 		</tr>
 		<tr valign="top">
@@ -312,13 +312,18 @@ And now let's consider in detail properties of the <code title="WebMarkupMin.Cor
 			<td><code>false</code></td>
 			<td>
 				<ul>
-					<li><code>&lt;script <strong>language="javascript"</strong> &hellip;&gt;</code></li>
-					<li><code>&lt;script src="&hellip;" <strong>charset="&hellip;"</strong> &hellip;&gt;</code></li>
-					<li><code>&lt;link rel="stylesheet" <strong>charset="&hellip;"</strong> &hellip;&gt;</code></li>
-					<li><code>&lt;form <strong>method="get"</strong> &hellip;&gt;</code></li>
-					<li><code>&lt;input <strong>type="text"</strong> &hellip;&gt;</code></li>
 					<li><code>&lt;a id="&hellip;" <strong>name="&hellip;"</strong> &hellip;&gt;</code></li>
 					<li><code>&lt;area <strong>shape="rect"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;button <strong>type="submit"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;form <strong>autocomplete="on"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;form <strong>enctype="application/x-www-form-urlencoded"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;form <strong>method="get"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;img <strong>decoding="auto"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;input <strong>type="text"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;script src="&hellip;" <strong>charset="&hellip;"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;script <strong>language="javascript"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;textarea <strong>wrap="soft"</strong> &hellip;&gt;</code></li>
+					<li><code>&lt;track <strong>kind="subtitles"</strong> &hellip;&gt;</code></li>
 				</ul>
 			</td>
 		</tr>
