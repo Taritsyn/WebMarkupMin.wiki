@@ -1,3 +1,5 @@
+ * [“Optimizing HTML”](http://perfectionkills.com/optimizing-html/) by Juriy Zaytsev
+ * [“Optional HTML: Everything You Need to Know”](https://meiert.com/en/blog/optional-html/) by Jens Oliver Meiert
  * [“Effect of tabs vs. spaces in HTML files”](http://madskristensen.net/post/performance-of-tabs-vs-spaces-in-html-files) by Mads Kristensen
  * [“Effects of GZipping vs. minifying HTML files”](http://madskristensen.net/post/effects-of-gzipping-vs-minifying-html-files) by Mads Kristensen
  * [“Minifying HTML for ASP.NET MVC”](http://rehansaeed.com/minifying-html-for-asp-net-mvc/) by Muhammad Rehan Saeed
