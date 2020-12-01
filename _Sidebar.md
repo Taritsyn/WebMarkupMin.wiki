@@ -19,5 +19,6 @@
 	* [ASP.NET Core 1.X Middleware](/Taritsyn/WebMarkupMin/wiki/ASP.NET-Core-1.X)
 	* [ASP.NET Core 2.X Middleware](/Taritsyn/WebMarkupMin/wiki/ASP.NET-Core-2.X)
 	* [ASP.NET Core 3.1+ Middleware](/Taritsyn/WebMarkupMin/wiki/ASP.NET-Core-3.1+)
+	* [ASP.NET Core 5.X Middleware](/Taritsyn/WebMarkupMin/wiki/ASP.NET-Core-5.X)
 * [How to upgrade applications to version 2.X](/Taritsyn/WebMarkupMin/wiki/How-to-upgrade-applications-to-version-2.X)
 * [Additional reading and resources](/Taritsyn/WebMarkupMin/wiki/Additional-reading-and-resources)
