@@ -97,6 +97,14 @@ Starting with version 2.4.0, by default, only the `GET` requests are minified an
 			</td>
 		</tr>
 		<tr valign="top">
+			<td><code>SupportedHttpStatusCodes</code></td>
+			<td><code title="System.Collections.Generic.ISet&lt;int&gt;">ISet&lt;int&gt;</code></td>
+			<td><code>200</code></td>
+			<td>
+				List of supported HTTP status codes.
+			</td>
+		</tr>
+		<tr valign="top">
 			<td><code>SupportedHttpMethods</code></td>
 			<td><code title="System.Collections.Generic.ISet&lt;string&gt;">ISet&lt;string&gt;</code></td>
 			<td><code>GET</code></td>
@@ -175,6 +183,14 @@ Starting with version 2.4.0, by default, only the `GET` requests are minified an
 			<td>Instance of <code title="WebMarkupMin.Core.XhtmlMinificationSettings">XhtmlMinification&shy;Settings</code> class</td>
 			<td>
 				XHTML minification settings.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>SupportedHttpStatusCodes</code></td>
+			<td><code title="System.Collections.Generic.ISet&lt;int&gt;">ISet&lt;int&gt;</code></td>
+			<td><code>200</code></td>
+			<td>
+				List of supported HTTP status codes.
 			</td>
 		</tr>
 		<tr valign="top">
@@ -259,6 +275,14 @@ Starting with version 2.4.0, by default, only the `GET` requests are minified an
 			</td>
 		</tr>
 		<tr valign="top">
+			<td><code>SupportedHttpStatusCodes</code></td>
+			<td><code title="System.Collections.Generic.ISet&lt;int&gt;">ISet&lt;int&gt;</code></td>
+			<td><code>200</code></td>
+			<td>
+				List of supported HTTP status codes.
+			</td>
+		</tr>
+		<tr valign="top">
 			<td><code>SupportedHttpMethods</code></td>
 			<td><code title="System.Collections.Generic.ISet&lt;string&gt;">ISet&lt;string&gt;</code></td>
 			<td><code>GET</code></td>
@@ -326,6 +350,14 @@ Starting with version 2.4.0, by default, only the `GET` requests are minified an
 			</td>
 			<td>
 				List of HTTP compressor factories. Position of factory instance in the list determines the priority of compression algorithm.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>SupportedHttpStatusCodes</code></td>
+			<td><code title="System.Collections.Generic.ISet&lt;int&gt;">ISet&lt;int&gt;</code></td>
+			<td><code>200</code></td>
+			<td>
+				List of supported HTTP status codes.
 			</td>
 		</tr>
 		<tr valign="top">
