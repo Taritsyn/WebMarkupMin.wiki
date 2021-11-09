@@ -2,47 +2,6 @@ WebMarkupMin.AspNetCore1 package is suitable for use in web applications written
 
 WebMarkupMin.AspNetCore1 package contains one ASP.NET Core 1.X Middleware - <code title="WebMarkupMin.AspNetCore1.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code>.
 
-## WebMarkupMin options
-
-<code title="WebMarkupMin.AspNetCore1.WebMarkupMinOptions">WebMarkupMinOptions</code> class in addition to properties, that inherited from  <code title="WebMarkupMin.AspNet.Common.WebMarkupMinConfigurationBase">WebMarkupMinConfigurationBase</code> class, also has its own properties:
-
-<table border="1">
-	<thead>
-		<tr valign="top">
-			<th>Property name</th>
-			<th>Data type</th>
-			<th>Default value</th>
-			<th>Description</th>
-		</tr>
-	</thead>
-	<tbody>
-		<tr valign="top">
-			<td><code>AllowMinification&shy;InDevelopmentEnvironment</code></td>
-			<td><code title="System.Boolean">Boolean</code></td>
-			<td><code>false</code></td>
-			<td>
-				Flag for whether to allow markup minification if the current hosting environment name is <code>Development</code>.
-			</td>
-		</tr>
-		<tr valign="top">
-			<td><code>AllowCompression&shy;InDevelopmentEnvironment</code></td>
-			<td><code title="System.Boolean">Boolean</code></td>
-			<td><code>false</code></td>
-			<td>
-				Flag for whether to allow HTTP compression of content if the current hosting environment name is <code>Development</code>.
-			</td>
-		</tr>
-		<tr valign="top">
-			<td><code>DefaultEncoding</code></td>
-			<td><code title="System.Text.Encoding">Encoding</code></td>
-			<td><code>Encoding.Default</code></td>
-			<td>
-				Default encoding that will be used if the content encoding could not be determined for the current HTTP response.
-			</td>
-		</tr>
-	</tbody>
-</table>
-
 ## Specificity of configuration
 
 In ASP.NET Core 1.X applications configuring of WebMarkupMin maked in `Startup.cs`:
@@ -96,7 +55,8 @@ namespace WebMarkupMin.Sample.AspNetCore1Full.Mvc1
 }
 ```
 
-In the `ConfigureServices` method of `Startup` class is performed setup of the dependency injection. Using the <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServiceCollectionExtensions.AddWebMarkupMin">AddWebMarkupMin</code> extension method and its child methods (<code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddHtmlMinification">AddHtmlMinification</code>, <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddXmlMinification">AddXmlMinification</code> and <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddHttpCompression">AddHttpCompression</code>) we add WebMarkupMin services to the services container:
+In the `ConfigureServices` method of `Startup` class is performed setup of the dependency injection.
+Using the <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServiceCollectionExtensions.AddWebMarkupMin">AddWebMarkupMin</code> extension method and its child methods (<code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddHtmlMinification">AddHtmlMinification</code>, <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddXmlMinification">AddXmlMinification</code> and <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddHttpCompression">AddHttpCompression</code>) we add WebMarkupMin services to the services container:
 
  1. <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServiceCollectionExtensions.AddWebMarkupMin">AddWebMarkupMin</code> method adds a following services in the form of singletons: <code title="WebMarkupMin.Core.Loggers.NullLogger">NullLogger</code> (implementation of <code title="WebMarkupMin.Core.Loggers.ILogger">ILogger</code> interface), <code title="WebMarkupMin.Core.KristensenCssMinifierFactory">KristensenCssMinifierFactory</code> (implementation of <code title="WebMarkupMin.Core.ICssMinifierFactory">ICssMinifierFactory</code> interface) and <code title="WebMarkupMin.Core.CrockfordJsMinifierFactory">CrockfordJsMinifierFactory</code> (implementation of <code title="WebMarkupMin.Core.IJsMinifierFactory">IJsMinifierFactory</code> interface).
  2. <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddHtmlMinification">AddHtmlMinification</code> method adds a <code title="WebMarkupMin.AspNetCore1.HtmlMinificationManager">HtmlMinificationManager</code> (implementation of <code title="WebMarkupMin.AspNet.Common.IHtmlMinificationManager">IHtmlMinificationManager</code> interface) service in the form of singleton. Also there is a similar method – <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddXhtmlMinification">AddXhtmlMinification</code>, which registers <code title="WebMarkupMin.AspNetCore1.XhtmlMinificationManager">XhtmlMinificationManager</code> class as an implementation of <code title="WebMarkupMin.AspNet.Common.IXhtmlMinificationManager">IXhtmlMinificationManager</code> interface.
@@ -106,7 +66,8 @@ In the `ConfigureServices` method of `Startup` class is performed setup of the d
 In fact, child methods are responsible for plugging of individual WebMarkupMin features (for example, if you do not call <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddHtmlMinification">AddHtmlMinification</code> method, then HTML minification will not be available).
 
 
-In the `Configure` method of `Startup` class is performed registration of middlewares. Using the <code title="WebMarkupMin.AspNetCore1.BuilderExtensions.UseWebMarkupMin">UseWebMarkupMin</code> method we add an instance of <code title="WebMarkupMin.AspNetCore1.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code> class to the ASP.NET request pipeline. Calling of this method must be done directly before calling of `UseMvc` method, because <code title="Microsoft.AspNetCore.Builder.RouterMiddleware">RouterMiddleware</code> completes call chain of middlewares.
+In the `Configure` method of `Startup` class is performed registration of middlewares. Using the <code title="WebMarkupMin.AspNetCore1.BuilderExtensions.UseWebMarkupMin">UseWebMarkupMin</code> method we add an instance of <code title="WebMarkupMin.AspNetCore1.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code> class to the ASP.NET request pipeline.
+Calling of this method must be done directly before calling of `UseMvc` method or another method responsible for registering routes, because <code title="Microsoft.AspNetCore.Builder.RouterMiddleware">RouterMiddleware</code> completes call chain of middlewares.
 
 Consider a example of advanced configuring of the WebMarkupMin services:
 
