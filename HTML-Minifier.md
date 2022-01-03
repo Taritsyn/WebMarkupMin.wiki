@@ -427,7 +427,7 @@ And now let's consider in detail properties of the <code title="WebMarkupMin.Cor
 		<tr valign="top">
 			<td><code>ProcessableScriptTypeList</code></td>
 			<td><code title="System.String">String</code></td>
-			<td>Empty string</td>
+			<td><code>&quot;text/html&quot;</code></td>
 			<td>
 				Comma-separated list of types of <code>script</code> tags, that are processed by minifier (e.g. <code>"text/html, text/ng-template"</code>). Currently only supported the KnockoutJS, Kendo UI MVVM and AngularJS 1.X views.
 			</td>
