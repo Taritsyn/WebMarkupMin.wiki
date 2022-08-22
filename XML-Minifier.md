@@ -174,6 +174,29 @@ Let's consider in detail properties of the <code title="WebMarkupMin.Core.XmlMin
 			</td>
 		</tr>
 		<tr valign="top">
+			<td><code>PreserveNewLines</code></td>
+			<td><code title="System.Boolean">Boolean</code></td>
+			<td><code>false</code></td>
+			<td>
+				Flag for whether to collapse whitespace to one newline string when whitespace contains a newline.
+			</td>
+		</tr>
+		<tr valign="top">
+			<td><code>NewLineStyle</code></td>
+			<td><code title="WebMarkupMin.Core.NewLineStyle">NewLineStyle</code> enumeration</td>
+			<td><code>Auto</code></td>
+			<td>
+				Style of the newline. Can take the following values:
+				<ul>
+					<li><code>Auto</code>. Auto-detect style for newline based on the source input.</li>
+					<li><code>Native</code>. CRLF in Windows, LF on other platforms.</li>
+					<li><code>Windows</code>. Force the Windows style for newline (CRLF).</li>
+					<li><code>Mac</code>. Force the Macintosh style for newline (CR).</li>
+					<li><code>Unix</code>. Force the Unix style for newline (LF).</li>
+				</ul>
+			</td>
+		</tr>
+		<tr valign="top">
 			<td><code>RemoveXmlComments</code></td>
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
