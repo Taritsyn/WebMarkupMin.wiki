@@ -65,7 +65,6 @@ Consider a example of advanced configuring of the WebMarkupMin services:
 ```csharp
 using System.IO.Compression;
 
-using WebMarkupMin.AspNet.Brotli;
 using WebMarkupMin.AspNet.Common.Compressors;
 using WebMarkupMin.AspNet.Common.UrlMatchers;
 using WebMarkupMin.AspNetCore6;
@@ -123,9 +122,9 @@ services.AddWebMarkupMin(options =>
     {
         options.CompressorFactories = new List<ICompressorFactory>
         {
-            new BrotliCompressorFactory(new BrotliCompressionSettings
+            new BuiltInBrotliCompressorFactory(new BuiltInBrotliCompressionSettings
             {
-                Level = 1
+                Level = CompressionLevel.Fastest
             }),
             new DeflateCompressorFactory(new DeflateCompressionSettings
             {
