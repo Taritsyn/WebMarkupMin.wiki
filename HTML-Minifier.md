@@ -309,6 +309,20 @@ And now let's consider in detail properties of the <code title="WebMarkupMin.Cor
 			</td>
 		</tr>
 		<tr valign="top">
+			<td><code>AttributeQuotesStyle</code></td>
+			<td><code title="WebMarkupMin.Core.HtmlAttributeQuotesStyle">HtmlAttributeQuotesStyle</code> enumeration</td>
+			<td><code>Auto</code></td>
+			<td>
+				Style of the HTML attribute quotes. Can take the following values:
+				<ul>
+					<li><code>Auto</code>. Auto-detect style for attribute quotes based on the source input.</li>
+					<li><code>Optimal</code>. Optimal style for attribute quotes based on the attribute value.</li>
+					<li><code>Single</code>. Single quotes.</li>
+					<li><code>Double</code>. Double quotes.</li>
+				</ul>
+			</td>
+		</tr>
+		<tr valign="top">
 			<td><code>AttributeQuotesRemovalMode</code></td>
 			<td><code title="WebMarkupMin.Core.HtmlAttributeQuotesRemovalMode">HtmlAttributeQuotesRemovalMode</code> enumeration</td>
 			<td><code>Html5</code></td>
