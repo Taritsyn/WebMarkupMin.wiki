@@ -60,6 +60,19 @@ Let's consider in detail properties of the <code title="WebMarkupMin.Core.XhtmlM
 			</td>
 		</tr>
 		<tr valign="top">
+			<td><code>PreservableHtmlCommentList</code></td>
+			<td><code title="System.String">String</code></td>
+			<td>Empty string</td>
+			<td>
+				Comma-separated list of string representations of simple regular expressions, that define what HTML comments can not be removed (e.g. <code>"/^\s*saved from url=\(\d+\)/i, /^\/?\$$/, /^[\[\]]$/"</code>).
+				Simple regular expressions somewhat similar to the ECMAScript regular expression literals. There are two varieties of the simple regular expressions:
+				<ul>
+					<li><code>/pattern/</code></li>
+					<li><code>/pattern/i</code></li>
+				</ul>
+			</td>
+		</tr>
+		<tr valign="top">
 			<td><code>RemoveHtmlComments&shy;FromScriptsAndStyles</code></td>
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>true</code></td>
