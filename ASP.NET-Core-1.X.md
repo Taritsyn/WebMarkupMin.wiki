@@ -1,6 +1,6 @@
-WebMarkupMin.AspNetCore1 package is suitable for use in web applications written in ASP.NET Core 1.X.
+[WebMarkupMin.AspNetCore1](https://www.nuget.org/packages/WebMarkupMin.AspNetCore1) package is suitable for use in web applications written in ASP.NET Core 1.X.
 
-WebMarkupMin.AspNetCore1 package contains one ASP.NET Core Middleware - <code title="WebMarkupMin.AspNetCore1.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code>.
+This package contains one ASP.NET Core Middleware - <code title="WebMarkupMin.AspNetCore1.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code>.
 
 ## Specificity of configuration
 
@@ -187,13 +187,13 @@ using WebMarkupMin.NUglify;
         public void ConfigureServices(IServiceCollection services)
         {
             …
-            // Add WebMarkupMin services to the services container.
-            services.AddWebMarkupMin(…)
-            …
-
             // Override the default CSS and JS minifier factories for WebMarkupMin.
             services.AddSingleton<ICssMinifierFactory, NUglifyCssMinifierFactory>();
             services.AddSingleton<IJsMinifierFactory, NUglifyJsMinifierFactory>();
+            …
+
+            // Add WebMarkupMin services to the services container.
+            services.AddWebMarkupMin(…)
             …
         }
 …
@@ -211,18 +211,18 @@ using WebMarkupMin.Core;
 …
 
 using IWmmLogger = WebMarkupMin.Core.Loggers.ILogger;
-using WmmThrowExceptionLogger = WebMarkupMin.Core.Loggers.ThrowExceptionLogger;
+using WmmAspNetCoreLogger = WebMarkupMin.AspNetCore1.AspNetCoreLogger;
 …
 
         public void ConfigureServices(IServiceCollection services)
         {
             …
-            // Add WebMarkupMin services to the services container.
-            services.AddWebMarkupMin(…)
+            // Override the default logger for WebMarkupMin.
+            services.AddSingleton<IWmmLogger, WmmAspNetCoreLogger>();
             …
 
-            // Override the default logger for WebMarkupMin.
-            services.AddSingleton<IWmmLogger, WmmThrowExceptionLogger>();
+            // Add WebMarkupMin services to the services container.
+            services.AddWebMarkupMin(…)
             …
         }
 …

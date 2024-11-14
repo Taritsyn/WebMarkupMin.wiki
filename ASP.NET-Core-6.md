@@ -1,10 +1,10 @@
-WebMarkupMin.AspNetCore6 package is suitable for use in web applications written in ASP.NET Core 6.
+[WebMarkupMin.AspNetCore6](https://www.nuget.org/packages/WebMarkupMin.AspNetCore6) package is suitable for use in web applications written in ASP.NET Core 6 and 7.
 
-WebMarkupMin.AspNetCore6 package contains one ASP.NET Core Middleware - <code title="WebMarkupMin.AspNetCore6.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code>.
+This package contains one ASP.NET Core Middleware - <code title="WebMarkupMin.AspNetCore6.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code>.
 
 ## Specificity of configuration
 
-In ASP.NET Core 6 applications configuring of WebMarkupMin maked in `Program.cs`:
+In ASP.NET Core 6+ applications configuring of WebMarkupMin maked in `Program.cs`:
 
 ```csharp
 using WebMarkupMin.AspNetCore6;
@@ -156,13 +156,13 @@ using WebMarkupMin.Core;
 using WebMarkupMin.NUglify;
 …
 
-// Add WebMarkupMin services to the services container.
-services.AddWebMarkupMin(…)
-…
-
 // Override the default CSS and JS minifier factories for WebMarkupMin.
 services.AddSingleton<ICssMinifierFactory, NUglifyCssMinifierFactory>();
 services.AddSingleton<IJsMinifierFactory, NUglifyJsMinifierFactory>();
+…
+
+// Add WebMarkupMin services to the services container.
+services.AddWebMarkupMin(…)
 …
 ```
 
@@ -177,11 +177,11 @@ using IWmmLogger = WebMarkupMin.Core.Loggers.ILogger;
 using WmmAspNetCoreLogger = WebMarkupMin.AspNetCore6.AspNetCoreLogger;
 …
 
-// Add WebMarkupMin services to the services container.
-services.AddWebMarkupMin(…)
-…
-
 // Override the default logger for WebMarkupMin.
 services.AddSingleton<IWmmLogger, WmmAspNetCoreLogger>();
+…
+
+// Add WebMarkupMin services to the services container.
+services.AddWebMarkupMin(…)
 …
 ```
