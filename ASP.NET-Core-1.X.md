@@ -1,6 +1,6 @@
 WebMarkupMin.AspNetCore1 package is suitable for use in web applications written in ASP.NET Core 1.X.
 
-WebMarkupMin.AspNetCore1 package contains one ASP.NET Core 1.X Middleware - <code title="WebMarkupMin.AspNetCore1.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code>.
+WebMarkupMin.AspNetCore1 package contains one ASP.NET Core Middleware - <code title="WebMarkupMin.AspNetCore1.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code>.
 
 ## Specificity of configuration
 
@@ -16,7 +16,7 @@ using Microsoft.Extensions.Logging;
 using WebMarkupMin.AspNetCore1;
 …
 
-namespace WebMarkupMin.Sample.AspNetCore1Full.Mvc1
+namespace WebMarkupMin.Sample.AspNetCore1.Mvc1
 {
     public class Startup
     {
@@ -66,7 +66,8 @@ Using the <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServiceCollectionExt
 In fact, child methods are responsible for plugging of individual WebMarkupMin features (for example, if you do not call <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddHtmlMinification">AddHtmlMinification</code> method, then HTML minification will not be available).
 
 
-In the `Configure` method of `Startup` class is performed registration of middlewares. Using the <code title="WebMarkupMin.AspNetCore1.BuilderExtensions.UseWebMarkupMin">UseWebMarkupMin</code> method we add an instance of <code title="WebMarkupMin.AspNetCore1.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code> class to the ASP.NET request pipeline.
+In the `Configure` method of `Startup` class is performed registration of middlewares.
+Using the <code title="WebMarkupMin.AspNetCore1.BuilderExtensions.UseWebMarkupMin">UseWebMarkupMin</code> method we add an instance of <code title="WebMarkupMin.AspNetCore1.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code> class to the ASP.NET request pipeline.
 Calling of this method must be done directly before calling of `UseMvc` method or another method responsible for registering routes, because <code title="Microsoft.AspNetCore.Builder.RouterMiddleware">RouterMiddleware</code> completes call chain of middlewares.
 
 Consider a example of advanced configuring of the WebMarkupMin services:
@@ -89,7 +90,7 @@ using WebMarkupMin.Core;
 using WebMarkupMin.NUglify;
 …
 
-namespace WebMarkupMin.Sample.AspNetCore1Full.Mvc1
+namespace WebMarkupMin.Sample.AspNetCore1.Mvc1
 {
     public class Startup
     {
@@ -169,3 +170,60 @@ namespace WebMarkupMin.Sample.AspNetCore1Full.Mvc1
 ```
 
 From the above code it is seen, that the WebMarkupMin methods (<code title="WebMarkupMin.AspNetCore1.WebMarkupMinServiceCollectionExtensions.AddWebMarkupMin">AddWebMarkupMin</code>, <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddHtmlMinification">AddHtmlMinification</code>, <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddXhtmlMinification">AddXhtmlMinification</code>, <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddXmlMinification">AddXmlMinification</code> and <code title="WebMarkupMin.AspNetCore1.WebMarkupMinServicesBuilder.AddHttpCompression">AddHttpCompression</code>) now take delegates as parameters, through which you can specify the markup minification options (<code title="WebMarkupMin.AspNetCore1.WebMarkupMinOptions">WebMarkupMinOptions</code>, <code title="WebMarkupMin.AspNetCore1.HtmlMinificationOptions">HtmlMinificationOptions</code>, <code title="WebMarkupMin.AspNetCore1.XhtmlMinificationOptions">XhtmlMinificationOptions</code>, <code title="WebMarkupMin.AspNetCore1.XmlMinificationOptions">XmlMinificationOptions</code> and <code title="WebMarkupMin.AspNetCore1.HttpCompressionOptions">HttpCompressionOptions</code>).
+
+If the values of the `CssMinifierFactory` and `JsMinifierFactory` properties are not explicitly specified in the HTML/XHTML minification options, then they will be obtained from the services container.
+To override their default values, you need to register new implementations of the <code title="WebMarkupMin.Core.ICssMinifierFactory">ICssMinifierFactory</code> and <code title="WebMarkupMin.Core.IJsMinifierFactory">IJsMinifierFactory</code> interfaces as services:
+
+
+```csharp
+…
+using Microsoft.Extensions.DependencyInjection;
+…
+
+using WebMarkupMin.Core;
+using WebMarkupMin.NUglify;
+…
+
+        public void ConfigureServices(IServiceCollection services)
+        {
+            …
+            // Add WebMarkupMin services to the services container.
+            services.AddWebMarkupMin(…)
+            …
+
+            // Override the default CSS and JS minifier factories for WebMarkupMin.
+            services.AddSingleton<ICssMinifierFactory, NUglifyCssMinifierFactory>();
+            services.AddSingleton<IJsMinifierFactory, NUglifyJsMinifierFactory>();
+            …
+        }
+…
+```
+
+Similarly, you can change the logger, that is used by default:
+
+```csharp
+…
+using Microsoft.Extensions.DependencyInjection;
+…
+
+…
+using WebMarkupMin.Core;
+…
+
+using IWmmLogger = WebMarkupMin.Core.Loggers.ILogger;
+using WmmThrowExceptionLogger = WebMarkupMin.Core.Loggers.ThrowExceptionLogger;
+…
+
+        public void ConfigureServices(IServiceCollection services)
+        {
+            …
+            // Add WebMarkupMin services to the services container.
+            services.AddWebMarkupMin(…)
+            …
+
+            // Override the default logger for WebMarkupMin.
+            services.AddSingleton<IWmmLogger, WmmThrowExceptionLogger>();
+            …
+        }
+…
+```

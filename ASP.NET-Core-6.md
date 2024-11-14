@@ -1,6 +1,6 @@
 WebMarkupMin.AspNetCore6 package is suitable for use in web applications written in ASP.NET Core 6.
 
-WebMarkupMin.AspNetCore6 package contains one ASP.NET Core 6 Middleware - <code title="WebMarkupMin.AspNetCore6.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code>.
+WebMarkupMin.AspNetCore6 package contains one ASP.NET Core Middleware - <code title="WebMarkupMin.AspNetCore6.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code>.
 
 ## Specificity of configuration
 
@@ -144,3 +144,44 @@ services.AddWebMarkupMin(options =>
 ```
 
 From the above code it is seen, that the WebMarkupMin methods (<code title="WebMarkupMin.AspNetCore6.WebMarkupMinServiceCollectionExtensions.AddWebMarkupMin">AddWebMarkupMin</code>, <code title="WebMarkupMin.AspNetCore6.WebMarkupMinServicesBuilder.AddHtmlMinification">AddHtmlMinification</code>, <code title="WebMarkupMin.AspNetCore6.WebMarkupMinServicesBuilder.AddXhtmlMinification">AddXhtmlMinification</code>, <code title="WebMarkupMin.AspNetCore6.WebMarkupMinServicesBuilder.AddXmlMinification">AddXmlMinification</code> and <code title="WebMarkupMin.AspNetCore6.WebMarkupMinServicesBuilder.AddHttpCompression">AddHttpCompression</code>) now take delegates as parameters, through which you can specify the markup minification options (<code title="WebMarkupMin.AspNetCore6.WebMarkupMinOptions">WebMarkupMinOptions</code>, <code title="WebMarkupMin.AspNetCore6.HtmlMinificationOptions">HtmlMinificationOptions</code>, <code title="WebMarkupMin.AspNetCore6.XhtmlMinificationOptions">XhtmlMinificationOptions</code>, <code title="WebMarkupMin.AspNetCore6.XmlMinificationOptions">XmlMinificationOptions</code> and <code title="WebMarkupMin.AspNetCore6.HttpCompressionOptions">HttpCompressionOptions</code>).
+
+If the values of the `CssMinifierFactory` and `JsMinifierFactory` properties are not explicitly specified in the HTML/XHTML minification options, then they will be obtained from the services container.
+To override their default values, you need to register new implementations of the <code title="WebMarkupMin.Core.ICssMinifierFactory">ICssMinifierFactory</code> and <code title="WebMarkupMin.Core.IJsMinifierFactory">IJsMinifierFactory</code> interfaces as services:
+
+
+```csharp
+…
+using WebMarkupMin.AspNetCore6;
+using WebMarkupMin.Core;
+using WebMarkupMin.NUglify;
+…
+
+// Add WebMarkupMin services to the services container.
+services.AddWebMarkupMin(…)
+…
+
+// Override the default CSS and JS minifier factories for WebMarkupMin.
+services.AddSingleton<ICssMinifierFactory, NUglifyCssMinifierFactory>();
+services.AddSingleton<IJsMinifierFactory, NUglifyJsMinifierFactory>();
+…
+```
+
+Similarly, you can change the logger, that is used by default:
+
+```csharp
+…
+using WebMarkupMin.AspNetCore6;
+…
+
+using IWmmLogger = WebMarkupMin.Core.Loggers.ILogger;
+using WmmAspNetCoreLogger = WebMarkupMin.AspNetCore6.AspNetCoreLogger;
+…
+
+// Add WebMarkupMin services to the services container.
+services.AddWebMarkupMin(…)
+…
+
+// Override the default logger for WebMarkupMin.
+services.AddSingleton<IWmmLogger, WmmAspNetCoreLogger>();
+…
+```
