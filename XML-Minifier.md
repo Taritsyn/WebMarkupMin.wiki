@@ -220,5 +220,19 @@ Let's consider in detail properties of the <code title="WebMarkupMin.Core.XmlMin
 				Flag for whether to collapse tags without content (for example, <code>&lt;node&gt;&lt;/node&gt;</code> is transforms to <code>&lt;node/&gt;</code>).
 			</td>
 		</tr>
+		<tr valign="top">
+			<td><code>AttributeQuotesStyle</code></td>
+			<td><code title="WebMarkupMin.Core.XmlAttributeQuotesStyle">XmlAttributeQuotesStyle</code> enumeration</td>
+			<td><code>Auto</code></td>
+			<td>
+				Style of the XML attribute quotes. Can take the following values:
+				<ul>
+					<li><code>Auto</code>. Auto-detect style for attribute quotes based on the source input.</li>
+					<li><code>Optimal</code>. Optimal style for attribute quotes based on the attribute value.</li>
+					<li><code>Single</code>. Single quotes.</li>
+					<li><code>Double</code>. Double quotes.</li>
+				</ul>
+			</td>
+		</tr>
 	</tbody>
 </table>
