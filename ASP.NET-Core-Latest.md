@@ -1,4 +1,4 @@
-[WebMarkupMin.AspNetCoreLatest](https://www.nuget.org/packages/WebMarkupMin.AspNetCoreLatest) package is suitable for use in web applications written in ASP.NET Core 8 and 9.
+[WebMarkupMin.AspNetCoreLatest](https://www.nuget.org/packages/WebMarkupMin.AspNetCoreLatest) package is suitable for use in web applications written in ASP.NET Core 8, 9 and 10.
 
 This package contains one ASP.NET Core Middleware - <code title="WebMarkupMin.AspNetCoreLatest.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code>.
 
