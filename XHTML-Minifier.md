@@ -109,7 +109,7 @@ Let's consider in detail properties of the <code title="WebMarkupMin.Core.XhtmlM
 			<td><code title="System.Boolean">Boolean</code></td>
 			<td><code>false</code></td>
 			<td>
-				Flag for whether to remove tags without content, except for <code>textarea</code>, <code>tr</code>, <code>th</code> and <code>td</code> tags, and tags with <code>class</code>, <code>id</code>, <code>name</code>, <code>role</code>, <code>src</code> and custom attributes.
+				Flag for whether to remove tags without content, except for <code>textarea</code>, <code>option</code>, <code>tr</code>, <code>th</code> and <code>td</code> tags, and tags with <code>class</code>, <code>id</code>, <code>name</code>, <code>role</code>, <code>src</code> and custom attributes.
 			</td>
 		</tr>
 		<tr valign="top">
