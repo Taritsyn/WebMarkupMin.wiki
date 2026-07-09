@@ -87,7 +87,6 @@ using WebMarkupMin.AspNet.Common.Compressors;
 using WebMarkupMin.AspNet.Common.UrlMatchers;
 using WebMarkupMin.AspNetCore1;
 using WebMarkupMin.Core;
-using WebMarkupMin.NUglify;
 …
 
 namespace WebMarkupMin.Sample.AspNetCore1.Mvc1
@@ -119,8 +118,8 @@ namespace WebMarkupMin.Sample.AspNetCore1.Mvc1
                     settings.RemoveHttpProtocolFromAttributes = true;
                     settings.RemoveHttpsProtocolFromAttributes = true;
 
-                    options.CssMinifierFactory = new NUglifyCssMinifierFactory();
-                    options.JsMinifierFactory = new NUglifyJsMinifierFactory();
+                    options.CssMinifierFactory = new KristensenCssMinifierFactory();
+                    options.JsMinifierFactory = new CrockfordJsMinifierFactory();
                 })
                 .AddXhtmlMinification(options =>
                 {
@@ -134,9 +133,6 @@ namespace WebMarkupMin.Sample.AspNetCore1.Mvc1
                     settings.RemoveRedundantAttributes = true;
                     settings.RemoveHttpProtocolFromAttributes = true;
                     settings.RemoveHttpsProtocolFromAttributes = true;
-
-                    options.CssMinifierFactory = new KristensenCssMinifierFactory();
-                    options.JsMinifierFactory = new CrockfordJsMinifierFactory();
                 })
                 .AddXmlMinification(options =>
                 {
@@ -183,15 +179,14 @@ using Microsoft.Extensions.DependencyInjection;
 …
 using WebMarkupMin.AspNetCore1;
 using WebMarkupMin.Core;
-using WebMarkupMin.NUglify;
 …
 
         public void ConfigureServices(IServiceCollection services)
         {
             …
             // Override the default CSS and JS minifier factories for WebMarkupMin.
-            services.AddSingleton<ICssMinifierFactory, NUglifyCssMinifierFactory>();
-            services.AddSingleton<IJsMinifierFactory, NUglifyJsMinifierFactory>();
+            services.AddSingleton<ICssMinifierFactory, KristensenCssMinifierFactory>();
+            services.AddSingleton<IJsMinifierFactory, CrockfordJsMinifierFactory>();
             …
 
             // Add WebMarkupMin services to the services container.
