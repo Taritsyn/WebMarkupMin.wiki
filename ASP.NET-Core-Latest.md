@@ -1,4 +1,4 @@
-[WebMarkupMin.AspNetCoreLatest](https://www.nuget.org/packages/WebMarkupMin.AspNetCoreLatest) package is suitable for use in web applications written in ASP.NET Core 8, 9 and 10.
+[WebMarkupMin.AspNetCoreLatest](https://www.nuget.org/packages/WebMarkupMin.AspNetCoreLatest) package is suitable for use in web applications written in ASP.NET Core 9, 10 and 11.
 
 This package contains one ASP.NET Core Middleware - <code title="WebMarkupMin.AspNetCoreLatest.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code>.
 
@@ -122,7 +122,14 @@ services.AddWebMarkupMin(options =>
     {
         options.CompressorFactories = new List<ICompressorFactory>
         {
-            new BuiltInBrotliCompressorFactory(new BuiltInBrotliCompressionSettings
+            // `ZstdCompressorFactory` class is available only in .NET 11.
+            // For earlier versions of .NET, use a `LegacyZstdCompressorFactory`
+            // class from the WebMarkupMin.AspNet.Zstd package.
+            new ZstdCompressorFactory(new ZstdCompressionSettings
+            {
+                Level = CompressionLevel.Fastest
+            }),
+            new BrotliCompressorFactory(new BrotliCompressionSettings
             {
                 Level = CompressionLevel.Fastest
             }),

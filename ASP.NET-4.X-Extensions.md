@@ -122,7 +122,7 @@ namespace WebMarkupMin.Sample.AspNet4.Mvc4
                 HttpCompressionManager.Current;
             httpCompressionManager.CompressorFactories = new List<ICompressorFactory>
             {
-                new BrotliCompressorFactory(),
+                new LegacyBrotliCompressorFactory(),
                 new DeflateCompressorFactory(),
                 new GZipCompressorFactory()
             };
@@ -219,7 +219,7 @@ In ASP.NET Web Pages sites instead of the `App_Start/WebMarkupMinConfig.cs` and 
         HttpCompressionManager.Current;
     httpCompressionManager.CompressorFactories = new List<ICompressorFactory>
     {
-        new BrotliCompressorFactory(),
+        new LegacyBrotliCompressorFactory(),
         new DeflateCompressorFactory(),
         new GZipCompressorFactory()
     };

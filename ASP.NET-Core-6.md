@@ -1,4 +1,4 @@
-[WebMarkupMin.AspNetCore6](https://www.nuget.org/packages/WebMarkupMin.AspNetCore6) package is suitable for use in web applications written in ASP.NET Core 6 and 7.
+[WebMarkupMin.AspNetCore6](https://www.nuget.org/packages/WebMarkupMin.AspNetCore6) package is suitable for use in web applications written in ASP.NET Core 6, 7 and 8.
 
 This package contains one ASP.NET Core Middleware - <code title="WebMarkupMin.AspNetCore6.WebMarkupMinMiddleware">WebMarkupMinMiddleware</code>.
 
@@ -67,6 +67,7 @@ using System.IO.Compression;
 
 using WebMarkupMin.AspNet.Common.Compressors;
 using WebMarkupMin.AspNet.Common.UrlMatchers;
+using WebMarkupMin.AspNet.Zstd;
 using WebMarkupMin.AspNetCore6;
 using WebMarkupMin.Core;
 using WebMarkupMin.NUglify;
@@ -122,7 +123,11 @@ services.AddWebMarkupMin(options =>
     {
         options.CompressorFactories = new List<ICompressorFactory>
         {
-            new BuiltInBrotliCompressorFactory(new BuiltInBrotliCompressionSettings
+            new LegacyZstdCompressorFactory(new LegacyZstdCompressionSettings
+            {
+                Level = CompressionLevel.Fastest
+            }),
+            new BrotliCompressorFactory(new BrotliCompressionSettings
             {
                 Level = CompressionLevel.Fastest
             }),

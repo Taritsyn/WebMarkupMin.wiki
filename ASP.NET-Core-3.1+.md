@@ -83,6 +83,7 @@ using Microsoft.Extensions.Logging;
 
 using WebMarkupMin.AspNet.Common.Compressors;
 using WebMarkupMin.AspNet.Common.UrlMatchers;
+using WebMarkupMin.AspNet.Zstd;
 using WebMarkupMin.AspNetCore3;
 using WebMarkupMin.Core;
 using WebMarkupMin.NUglify;
@@ -145,7 +146,11 @@ namespace WebMarkupMin.Sample.AspNetCore31.Mvc31
                 {
                     options.CompressorFactories = new List<ICompressorFactory>
                     {
-                        new BuiltInBrotliCompressorFactory(new BuiltInBrotliCompressionSettings
+                        new LegacyZstdCompressorFactory(new LegacyZstdCompressionSettings
+                        {
+                            Level = CompressionLevel.Fastest
+                        }),
+                        new BrotliCompressorFactory(new BrotliCompressionSettings
                         {
                             Level = CompressionLevel.Fastest
                         }),
