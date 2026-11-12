@@ -1,15 +1,19 @@
-Prior to WebMarkupMin version 2.0, configuring of ASP.NET extensions were made by using the `Web.config` file. Now during configuration instead of the declarative approach (using the configuration file) is used in the imperative approach (using the program code).
+Prior to WebMarkupMin version 2.0, configuring of ASP.NET extensions were made by using the `Web.config` file.
+Now during configuration instead of the declarative approach (using the configuration file) is used in the imperative approach (using the program code).
 
 The rejection of the declarative approach was due to the following reasons:
 
 1. Microsoft for several years, uses an imperative approach for configuration of individual parts of ASP.NET (for example, Web API or [Web Optimization Framework](http://aspnetoptimization.codeplex.com/)).
 2. ASP.NET Core has only limited support of `Web.config` files (mainly for integration with IIS).
 
-Extensions for ASP.NET 4.X and ASP.NET Core 1.X use different configuration models. In ASP.NET 4.X configuring of extensions are made through special classes: <code title="WebMarkupMin.AspNet4.Common.WebMarkupMinConfiguration">WebMarkupMinConfiguration</code>, <code title="WebMarkupMin.AspNet4.Common.HtmlMinificationManager">HtmlMinificationManager</code>, <code title="WebMarkupMin.AspNet4.Common.XhtmlMinificationManager">XhtmlMinificationManager</code>, <code title="WebMarkupMin.AspNet4.Common.XmlMinificationManager">XmlMinificationManager</code> and <code title="WebMarkupMin.AspNet4.Common.HttpCompressionManager">HttpCompressionManager</code>. In ASP.NET Core 1.X configuration of extension is based on the [Options](https://github.com/aspnet/Options "Microsoft.Extensions.Options") framework and using the following classes: <code title="WebMarkupMin.AspNetCore1.WebMarkupMinOptions">WebMarkupMinOptions</code>, <code title="WebMarkupMin.AspNetCore1.HtmlMinificationOptions">HtmlMinificationOptions</code>, <code title="WebMarkupMin.AspNetCore1.XhtmlMinificationOptions">XhtmlMinificationOptions</code>, <code title="WebMarkupMin.AspNetCore1.XmlMinificationOptions">XmlMinificationOptions</code> and <code title="WebMarkupMin.AspNetCore1.HttpCompressionOptions">HttpCompressionOptions</code>. However, these configuration models have a lot in common.
+Extensions for ASP.NET 4.X and ASP.NET Core use different configuration models.
+In ASP.NET 4.X configuring of extensions are made through special classes: <code title="WebMarkupMin.AspNet4.Common.WebMarkupMinConfiguration">WebMarkupMinConfiguration</code>, <code title="WebMarkupMin.AspNet4.Common.HtmlMinificationManager">HtmlMinificationManager</code>, <code title="WebMarkupMin.AspNet4.Common.XhtmlMinificationManager">XhtmlMinificationManager</code>, <code title="WebMarkupMin.AspNet4.Common.XmlMinificationManager">XmlMinificationManager</code> and <code title="WebMarkupMin.AspNet4.Common.HttpCompressionManager">HttpCompressionManager</code>.
+In ASP.NET Core configuration of extension is based on the [Options](https://github.com/aspnet/Options "Microsoft.Extensions.Options") framework and using the following classes: <code title="WebMarkupMin.AspNetCoreLatest.WebMarkupMinOptions">WebMarkupMinOptions</code>, <code title="WebMarkupMin.AspNetCoreLatest.HtmlMinificationOptions">HtmlMinificationOptions</code>, <code title="WebMarkupMin.AspNetCoreLatest.XhtmlMinificationOptions">XhtmlMinificationOptions</code>, <code title="WebMarkupMin.AspNetCoreLatest.XmlMinificationOptions">XmlMinificationOptions</code> and <code title="WebMarkupMin.AspNetCoreLatest.HttpCompressionOptions">HttpCompressionOptions</code>.
+However, these configuration models have a lot in common.
 
 ## WebMarkupMin сommon configuration
 
-<code title="WebMarkupMin.AspNet4.Common.WebMarkupMinConfiguration">WebMarkupMinConfiguration</code> and <code title="WebMarkupMin.AspNetCore1.WebMarkupMinOptions">WebMarkupMinOptions</code> classes inherit <code title="WebMarkupMin.AspNet.Common.WebMarkupMinConfigurationBase">WebMarkupMinConfigurationBase</code> class, which has the following properties:
+<code title="WebMarkupMin.AspNet4.Common.WebMarkupMinConfiguration">WebMarkupMinConfiguration</code> and <code title="WebMarkupMin.AspNetCoreLatest.WebMarkupMinOptions">WebMarkupMinOptions</code> classes inherit <code title="WebMarkupMin.AspNet.Common.WebMarkupMinConfigurationBase">WebMarkupMinConfigurationBase</code> class, which has the following properties:
 
 <table border="1">
 	<thead>
@@ -58,7 +62,8 @@ Extensions for ASP.NET 4.X and ASP.NET Core 1.X use different configuration mode
 
 ## Managers and options
 
-All classes of markup minification and compression managers (and their options) have `IncludedPages` and `ExcludedPages` properties, that allow to include/exclude site pages from processing by corresponding markup minifier or compressor. These properties are of type <code title="System.Collections.Generic.IList&lt;WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher&gt;">IList&lt;IUrlMatcher&gt;</code>, and by default contains the empty lists, i.e. by default filtering is disabled.
+All classes of markup minification and compression managers (and their options) have `IncludedPages` and `ExcludedPages` properties, that allow to include/exclude site pages from processing by corresponding markup minifier or compressor.
+These properties are of type <code title="System.Collections.Generic.IList&lt;WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher&gt;">IList&lt;IUrlMatcher&gt;</code>, and by default contains the empty lists, i.e. by default filtering is disabled.
 
 There are 3 built-in implementations of <code title="WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher">IUrlMatcher</code> interface:
 
@@ -66,9 +71,11 @@ There are 3 built-in implementations of <code title="WebMarkupMin.AspNet.Common.
  2. <code title="WebMarkupMin.AspNet.Common.UrlMatchers.RegexUrlMatcher">RegexUrlMatcher</code>. As a pattern used a ECMAScript standard compliant regular expression (e.g., `new RegexUrlMatcher(@"^/minifiers/x(?:ht)?ml-minifier$")`).
  3. <code title="WebMarkupMin.AspNet.Common.UrlMatchers.WildcardUrlMatcher">WildcardUrlMatcher</code>. Used a pattern, that supports Wildcard syntax (e.g., `new WildcardUrlMatcher("/minifiers/x*ml-minifier")`). This syntax supports 2 special characters: `*` (match any number of any characters) and `?` (match exactly one character).
 
-By default all of the above implementations of <code title="WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher">IUrlMatcher</code> interface during matching is not case-sensitive. To change this behavior you need to pass to constructor of class as the second parameter value equals to `true` (e.g., `new ExactUrlMatcher("/Contact", true)`).
+By default all of the above implementations of <code title="WebMarkupMin.AspNet.Common.UrlMatchers.IUrlMatcher">IUrlMatcher</code> interface during matching is not case-sensitive.
+To change this behavior you need to pass to constructor of class as the second parameter value equals to `true` (e.g., `new ExactUrlMatcher("/Contact", true)`).
 
-Starting with version 2.4.0, by default, only the `GET` requests are minified and compressed. You can change this behavior by using the `SupportedHttpMethods` property:
+Starting with version 2.4.0, by default, only the `GET` requests are minified and compressed.
+You can change this behavior by using the `SupportedHttpMethods` property:
 
 ```csharp
 ….SupportedHttpMethods = new HashSet<string> { "GET", "POST" };
@@ -76,7 +83,7 @@ Starting with version 2.4.0, by default, only the `GET` requests are minified an
 
 ### HTML minification manager and options
 
-<code title="WebMarkupMin.AspNet4.Common.HtmlMinificationManager or WebMarkupMin.AspNetCore1.HtmlMinificationManager">HtmlMinificationManager</code> and <code title="WebMarkupMin.AspNetCore1.HtmlMinificationOptions">HtmlMinificationOptions</code> classes have the following common properties:
+<code title="WebMarkupMin.AspNet4.Common.HtmlMinificationManager or WebMarkupMin.AspNetCoreLatest.HtmlMinificationManager">HtmlMinificationManager</code> and <code title="WebMarkupMin.AspNetCoreLatest.HtmlMinificationOptions">HtmlMinificationOptions</code> classes have the following common properties:
 
 <table border="1">
 	<thead>
@@ -165,7 +172,7 @@ Starting with version 2.4.0, by default, only the `GET` requests are minified an
 
 ### XHTML minification manager and options
 
-<code title="WebMarkupMin.AspNet4.Common.XhtmlMinificationManager or WebMarkupMin.AspNetCore1.XhtmlMinificationManager">XhtmlMinificationManager</code> and <code title="WebMarkupMin.AspNetCore1.XhtmlMinificationOptions">XhtmlMinificationOptions</code> classes have the following common properties:
+<code title="WebMarkupMin.AspNet4.Common.XhtmlMinificationManager or WebMarkupMin.AspNetCoreLatest.XhtmlMinificationManager">XhtmlMinificationManager</code> and <code title="WebMarkupMin.AspNetCoreLatest.XhtmlMinificationOptions">XhtmlMinificationOptions</code> classes have the following common properties:
 
 <table border="1">
 	<thead>
@@ -254,7 +261,7 @@ Starting with version 2.4.0, by default, only the `GET` requests are minified an
 
 ### XML minification manager and options
 
-<code title="WebMarkupMin.AspNet4.Common.XmlMinificationManager or WebMarkupMin.AspNetCore1.XmlMinificationManager">XmlMinificationManager</code> and <code title="WebMarkupMin.AspNetCore1.XmlMinificationOptions">XmlMinificationOptions</code> classes have the following common properties:
+<code title="WebMarkupMin.AspNet4.Common.XmlMinificationManager or WebMarkupMin.AspNetCoreLatest.XmlMinificationManager">XmlMinificationManager</code> and <code title="WebMarkupMin.AspNetCoreLatest.XmlMinificationOptions">XmlMinificationOptions</code> classes have the following common properties:
 
 <table border="1">
 	<thead>
@@ -329,7 +336,7 @@ Starting with version 2.4.0, by default, only the `GET` requests are minified an
 
 ### HTTP compression manager and options
 
-<code title="WebMarkupMin.AspNet4.Common.HttpCompressionManager or WebMarkupMin.AspNetCore1.HttpCompressionManager">HttpCompressionManager</code> and <code title="WebMarkupMin.AspNetCore1.HttpCompressionOptions">HttpCompressionOptions</code> classes have the following common properties:
+<code title="WebMarkupMin.AspNet4.Common.HttpCompressionManager or WebMarkupMin.AspNetCoreLatest.HttpCompressionManager">HttpCompressionManager</code> and <code title="WebMarkupMin.AspNetCoreLatest.HttpCompressionOptions">HttpCompressionOptions</code> classes have the following common properties:
 
 <table border="1">
 	<thead>
@@ -396,6 +403,11 @@ Starting with version 2.4.0, by default, only the `GET` requests are minified an
 	</tbody>
 </table>
 
-<code title="WebMarkupMin.AspNet4.Common.HttpCompressionManager or WebMarkupMin.AspNetCore1.HttpCompressionManager">HttpCompressionManager</code> class is responsible for compression of text content by using GZip or Deflate algorithm. Decision about which algorithm to use depends on the value of `Accept-Encoding` HTTP header. If browser supports both algorithms, then preference is given to algorithm, which is higher in the list (value of `CompressorFactories` property).
+<code title="WebMarkupMin.AspNet4.Common.HttpCompressionManager or WebMarkupMin.AspNetCoreLatest.HttpCompressionManager">HttpCompressionManager</code> class is responsible for compression of text content by using the GZip, Deflate, Brotli (.NET Core App 3.0 or higher) or Zstd (.NET 11 or higher) algorithm.
+Decision about which algorithm to use depends on the value of `Accept-Encoding` HTTP header.
+If browser supports both algorithms, then preference is given to algorithm, which is higher in the list (value of `CompressorFactories` property).
+Furthermore, you can use a Brotli and Zstd (Zstandard) compression algorithms even in old versions of ASP.NET by installing the appropriate modules: [WebMarkupMin.AspNet.Brotli](https://www.nuget.org/packages/WebMarkupMin.AspNet.Brotli/) and [WebMarkupMin.AspNet.Zstd](https://www.nuget.org/packages/WebMarkupMin.AspNet.Zstd/).
 
-In principle, you have the possibility to use other compression algorithms. To do this, you need to write your own implementations of the <code title="WebMarkupMin.AspNet.Common.Compressors.ICompressor">ICompressor</code> and <code title="WebMarkupMin.AspNet.Common.Compressors.ICompressorFactory">ICompressorFactory</code> interfaces. After that add an instance of the implemented factory to top of the list, which is defined in `CompressorFactories` property. For example, there is a module, that adds support for the [Brotli](https://en.wikipedia.org/wiki/Brotli) algorithm in ASP.NET extensions - [WebMarkupMin.AspNet.Brotli](https://www.nuget.org/packages/WebMarkupMin.AspNet.Brotli/).
+In principle, you have the possibility to use other compression algorithms.
+To do this, you need to write your own implementations of the <code title="WebMarkupMin.AspNet.Common.Compressors.ICompressor">ICompressor</code> and <code title="WebMarkupMin.AspNet.Common.Compressors.ICompressorFactory">ICompressorFactory</code> interfaces.
+After that add an instance of the implemented factory to top of the list, which is defined in `CompressorFactories` property.
